@@ -1,4 +1,5 @@
 <?php
+use Horde\Injector\Injector;
 /**
  * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
  *
@@ -26,17 +27,17 @@ implements Horde_Kolab_FreeBusy_Factory
     /**
      * The injector providing required dependencies.
      *
-     * @var Horde_Injector
+     * @var Horde_Injector|Injector
      */
     protected $_injector;
 
     /**
      * Constructor.
      *
-     * @param Horde_Injector $injector The injector providing required
+     * @param Horde_Injector|Injector $injector The injector providing required
      *                                 dependencies.
      */
-    public function __construct(Horde_Injector $injector)
+    public function __construct(Horde_Injector|Injector $injector)
     {
         $this->_injector = $injector;
     }

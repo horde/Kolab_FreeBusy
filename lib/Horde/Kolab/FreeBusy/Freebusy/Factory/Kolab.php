@@ -1,4 +1,5 @@
 <?php
+use Horde\Injector\Injector;
 /**
  * Specific factory methods for the free/busy export from a Kolab backend.
  *
@@ -30,9 +31,9 @@ extends Horde_Kolab_FreeBusy_Freebusy_Factory_Base
     /**
      * Constructor.
      *
-     * @param Horde_Injector $injector The injector providing required dependencies.
+     * @param Horde_Injector|Injector $injector The injector providing required dependencies.
      */
-    public function __construct(Horde_Injector $injector)
+    public function __construct(Horde_Injector|Injector $injector)
     {
         $injector->bindImplementation(
             'Horde_Kolab_FreeBusy_UserDb',
