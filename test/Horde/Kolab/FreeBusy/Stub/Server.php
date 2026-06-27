@@ -2,41 +2,39 @@
 
 class Horde_Kolab_FreeBusy_Stub_Server extends Horde_Kolab_Server_Composite
 {
-    private $_data = array(
-        'dn=test' => array(
+    private $_data = [
+        'dn=test' => [
             'uid' => 'foo@example.com',
             'mail' => 'mail@example.org',
             'cn' => 'Test Test',
             'alias' => 'alias@example.com',
-        ),
-        'dn=x' => array(
+        ],
+        'dn=x' => [
             'uid' => 'y',
             'mail' => 'z@example.org',
             'cn' => 'Mister X',
-        ),
-        'dn=new' => array(
+        ],
+        'dn=new' => [
             'uid' => 'F',
             'mail' => 'new@example.org',
             'cn' => 'Misses New',
-        ),
-        'dn=remote' => array(
+        ],
+        'dn=remote' => [
             'uid' => 'remote@example.com',
             'mail' => 'remote@example.org',
             'cn' => 'Remote',
-            'server' => array(
+            'server' => [
                 'freebusy' => 'https://example.com/freebusy',
-            ),
-        ),
-        'dn=test2' => array(
+            ],
+        ],
+        'dn=test2' => [
             'uid' => 'test@example.com',
             'mail' => 'test@example.com',
             'cn' => 'Test Test',
-        ),
-    );
+        ],
+    ];
 
-    public function __construct()
-    {
-    }
+    public function __construct() {}
 
     public function __get($name)
     {

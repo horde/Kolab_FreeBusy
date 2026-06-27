@@ -1,7 +1,9 @@
 <?php
+
 use Horde\Injector\Injector;
+
 /**
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -21,8 +23,7 @@ use Horde\Injector\Injector;
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Factory_Base
-implements Horde_Kolab_FreeBusy_Factory
+class Horde_Kolab_FreeBusy_Factory_Base implements Horde_Kolab_FreeBusy_Factory
 {
     /**
      * The injector providing required dependencies.
@@ -52,7 +53,7 @@ implements Horde_Kolab_FreeBusy_Factory
     public function createRequest()
     {
         $configuration = $this->_injector->getInstance('Horde_Kolab_FreeBusy_Configuration');
-        $params = isset($configuration['request']) ? $configuration['request'] : array();
+        $params = $configuration['request'] ?? [];
         if (!empty($params['class'])) {
             $request_class = $params['class'];
         } else {
@@ -62,7 +63,7 @@ implements Horde_Kolab_FreeBusy_Factory
         if (!empty($params['params'])) {
             $request_params = $params['params'];
         } else {
-            $request_params = array();
+            $request_params = [];
         }
 
         return new $request_class($request_params);
@@ -78,7 +79,7 @@ implements Horde_Kolab_FreeBusy_Factory
     public function createResponseWriter()
     {
         $configuration = $this->_injector->getInstance('Horde_Kolab_FreeBusy_Configuration');
-        $params = isset($configuration['writer']) ? $configuration['writer'] : array();
+        $params = $configuration['writer'] ?? [];
         if (!empty($params['class'])) {
             $writer_class = $params['class'];
         } else {
@@ -110,10 +111,10 @@ implements Horde_Kolab_FreeBusy_Factory
         $logger = new Horde_Log_Logger();
 
         $configuration = $this->_injector->getInstance('Horde_Kolab_FreeBusy_Configuration');
-        $logger_params = isset($configuration['logger']) ? $configuration['logger'] : array();
+        $logger_params = $configuration['logger'] ?? [];
 
         if (empty($params)) {
-            $handlers = array('Horde_Log_Handler_Null' => array());
+            $handlers = ['Horde_Log_Handler_Null' => []];
         } else {
             $handlers = $logger_params['logger'];
         }
@@ -149,11 +150,11 @@ implements Horde_Kolab_FreeBusy_Factory
     public function createMapper()
     {
         $configuration = $this->_injector->getInstance('Horde_Kolab_FreeBusy_Configuration');
-        $params = isset($configuration['mapper']) ? $configuration['mapper'] : array();
+        $params = $configuration['mapper'] ?? [];
         if (!empty($params['params'])) {
             $mapper_params = $params['params'];
         } else {
-            $mapper_params = array();
+            $mapper_params = [];
         }
         $mapper = new Horde_Routes_Mapper($mapper_params);
 
@@ -187,8 +188,8 @@ implements Horde_Kolab_FreeBusy_Factory
         $match = $this->_injector->getInstance(
             'Horde_Kolab_FreeBusy_Controller_MatchDict'
         )->getMatchDict();
-        if (empty($match['controller']) ||
-            !class_exists($prefix . Horde_String::ucfirst($match['controller']))) {
+        if (empty($match['controller'])
+            || !class_exists($prefix . Horde_String::ucfirst($match['controller']))) {
             $controller = 'Horde_Kolab_FreeBusy_Controller_NotFound';
         } else {
             $controller = $prefix . Horde_String::ucfirst($match['controller']);
@@ -216,12 +217,13 @@ implements Horde_Kolab_FreeBusy_Factory
      */
     public function createUser()
     {
-        list($user, $pass) = $this->_injector->getInstance(
-                'Horde_Kolab_FreeBusy_Params_User'
+        [$user, $pass] = $this->_injector->getInstance(
+            'Horde_Kolab_FreeBusy_Params_User'
         )->getCredentials();
         return $this->_injector->getInstance('Horde_Kolab_FreeBusy_UserDb')
             ->getUser(
-                $user, $pass
+                $user,
+                $pass
             );
     }
 
@@ -233,7 +235,7 @@ implements Horde_Kolab_FreeBusy_Factory
     public function createOwner()
     {
         $configuration = $this->_injector->getInstance('Horde_Kolab_FreeBusy_Configuration');
-        $params = isset($configuration['owner']) ? $configuration['owner'] : array();
+        $params = $configuration['owner'] ?? [];
 
         $params['user'] = $this->_injector->getInstance(
             'Horde_Kolab_FreeBusy_User'
@@ -255,7 +257,7 @@ implements Horde_Kolab_FreeBusy_Factory
     public function createProvider()
     {
         $configuration = $this->_injector->getInstance('Horde_Kolab_FreeBusy_Configuration');
-        $params = isset($configuration['provider']) ? $configuration['provider'] : array();
+        $params = $configuration['provider'] ?? [];
 
         if (!isset($params['server'])) {
             $params['server'] = 'https://localhost/export';
@@ -266,7 +268,7 @@ implements Horde_Kolab_FreeBusy_Factory
         if (!empty($owner_fb) && $owner_fb != $params['server']) {
             $this->_injector->getInstance('Horde_Log_Logger')->debug(
                 sprintf(
-                    "URL \"%s\" indicates remote free/busy server since we only offer \"%s\". Redirecting.", 
+                    "URL \"%s\" indicates remote free/busy server since we only offer \"%s\". Redirecting.",
                     $owner_fb,
                     $params['server']
                 )

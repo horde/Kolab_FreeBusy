@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Test the Kolab freebusy owner.
  *
@@ -14,7 +15,7 @@
 /**
  * Test the Kolab freebusy owner.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -24,21 +25,23 @@
  * @subpackage UnitTests
  * @author     Gunnar Wrobel <wrobel@pardus.de>
  * @license    http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
-class Horde_Kolab_FreeBusy_Unit_Owner_Freebusy_KolabTest
-extends Horde_Kolab_FreeBusy_TestCase
+class Horde_Kolab_FreeBusy_Unit_Owner_Freebusy_KolabTest extends Horde_Kolab_FreeBusy_TestCase
 {
     public function testGetPrimaryId()
     {
         $this->assertEquals(
-            'mail@example.org', $this->getOwner()->getPrimaryId()
+            'mail@example.org',
+            $this->getOwner()->getPrimaryId()
         );
     }
 
     public function testGetMail()
     {
         $this->assertEquals(
-            'mail@example.org', $this->getOwner()->getMail()
+            'mail@example.org',
+            $this->getOwner()->getMail()
         );
     }
 
@@ -67,7 +70,7 @@ extends Horde_Kolab_FreeBusy_TestCase
     {
         $this->assertEquals(
             'Test Test',
-            $this->getDb()->getOwner('mail', array('domain' => 'example.org'))->getName()
+            $this->getDb()->getOwner('mail', ['domain' => 'example.org'])->getName()
         );
     }
 
@@ -77,7 +80,7 @@ extends Horde_Kolab_FreeBusy_TestCase
             'Test Test',
             $this->getDb()->getOwner(
                 'mail',
-                array('user' => new Horde_Kolab_FreeBusy_Stub_User())
+                ['user' => new Horde_Kolab_FreeBusy_Stub_User()]
             )->getName()
         );
     }
@@ -89,7 +92,7 @@ extends Horde_Kolab_FreeBusy_TestCase
     {
         $this->assertEquals(
             'Test Test',
-            $this->getDb()->getOwner('foo', array('domain' => 'example.com'))->getName()
+            $this->getDb()->getOwner('foo', ['domain' => 'example.com'])->getName()
         );
     }
 
@@ -100,7 +103,7 @@ extends Horde_Kolab_FreeBusy_TestCase
     {
         $this->assertEquals(
             'Test Test',
-            $this->getDb()->getOwner('alias', array('domain' => 'example.com'))->getName()
+            $this->getDb()->getOwner('alias', ['domain' => 'example.com'])->getName()
         );
     }
 

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This class provides the Kolab specific resource name requested from
  * the free/busy system.
@@ -16,8 +17,8 @@
  * This class provides the Kolab specific resource name requested from
  * the free/busy system.
  *
- * Copyright 2004-2007 Klarälvdalens Datakonsult AB
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -67,15 +68,15 @@ class Horde_Kolab_FreeBusy_Params_Freebusy_Resource_Kolab
      */
     public function getResourceId()
     {
-        list($user, $userdom) = $this->_splitMailAddress(
+        [$user, $userdom] = $this->_splitMailAddress(
             $this->_user->getId()
         );
-        list($owner, $ownerdom) = $this->_splitMailAddress(
+        [$owner, $ownerdom] = $this->_splitMailAddress(
             $this->_folder->getOwner()
         );
 
         //@todo: This should be based on the namespaces.
-        $fldrcomp = array();
+        $fldrcomp = [];
         if ($user == $owner) {
             $fldrcomp[] = 'INBOX';
         } else {
@@ -105,9 +106,9 @@ class Horde_Kolab_FreeBusy_Params_Freebusy_Resource_Kolab
     private function _splitMailAddress($address)
     {
         if (preg_match('/(.*)@(.*)/', $address, $regs)) {
-            return array($regs[1], $regs[2]);
+            return [$regs[1], $regs[2]];
         } else {
-            return array($address, false);
+            return [$address, false];
         }
     }
 }

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Test the Kolab resource handler.
  *
@@ -14,7 +15,7 @@
 /**
  * Test the Kolab resource handler.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -24,9 +25,9 @@
  * @subpackage UnitTests
  * @author     Gunnar Wrobel <wrobel@pardus.de>
  * @license    http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
-class Horde_Kolab_FreeBusy_Unit_Resource_KolabTest
-extends PHPUnit_Framework_TestCase
+class Horde_Kolab_FreeBusy_Unit_Resource_KolabTest extends PHPUnit_Framework_TestCase
 {
     public function setUp()
     {
@@ -60,8 +61,8 @@ extends PHPUnit_Framework_TestCase
 
     public function testMethodGetaclHasResultArrayTheResourcePermissions()
     {
-        $perms = new stdClass;
-        $perms->acl = array('a' => 'a');
+        $perms = new stdClass();
+        $perms->acl = ['a' => 'a'];
         $folder = $this->getMock('Horde_Kolab_Storage_Folder');
         $folder->expects($this->once())
             ->method('getPermission')

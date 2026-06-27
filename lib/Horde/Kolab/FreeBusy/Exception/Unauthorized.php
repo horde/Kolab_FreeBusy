@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Indicates unauthorized access to the data.
  *
@@ -13,7 +14,7 @@
 /**
  * Indicates unauthorized access to the data.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -23,7 +24,4 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Exception_Unauthorized
-extends Horde_Kolab_FreeBusy_Exception
-{
-}
+class Horde_Kolab_FreeBusy_Exception_Unauthorized extends Horde_Kolab_FreeBusy_Exception {}

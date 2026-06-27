@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The backend for Kolab resources.
  *
@@ -13,8 +14,8 @@
 /**
  * The backend for Kolab resources.
  *
- * Copyright 2004-2008 Klarälvdalens Datakonsult AB
- * Copyright 2008-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
+ * Copyright 2008-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -25,8 +26,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Resource_Kolab
-implements Horde_Kolab_FreeBusy_Resource
+class Horde_Kolab_FreeBusy_Resource_Kolab implements Horde_Kolab_FreeBusy_Resource
 {
     /**
      * The link to the folder.

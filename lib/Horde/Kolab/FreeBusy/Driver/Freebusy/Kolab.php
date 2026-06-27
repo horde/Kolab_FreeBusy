@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The Kolab implementation of the free/busy system.
  *
@@ -16,7 +17,7 @@
  * Free/Busy application. It also provides the entry point into the the Horde
  * MVC system and allows to dispatch a request.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -40,7 +41,7 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Kolab extends Horde_Kolab_FreeBusy_Dr
      *
      * @return array The free/busy data.
      */
-    public function fetch($params = array())
+    public function fetch($params = [])
     {
         $extended = !empty($params['extended']);
 
@@ -106,15 +107,15 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Kolab extends Horde_Kolab_FreeBusy_Dr
         require_once 'Horde/Kolab/Server.php';
 
         if (isset($conf['kolab']['ldap']['phpdn'])) {
-            $params = array(
+            $params = [
                 'uid' => $conf['kolab']['ldap']['phpdn'],
                 'pass' => $conf['kolab']['ldap']['phppw'],
-            );
+            ];
         } else {
-            $params = array(
+            $params = [
                 'user' => $GLOBALS['registry']->getAuth(),
-                'pass' => $GLOBALS['registry']->getAuthCredential('password')
-            );
+                'pass' => $GLOBALS['registry']->getAuthCredential('password'),
+            ];
         }
 
         /* Connect to the Kolab user database */
@@ -124,9 +125,13 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Kolab extends Horde_Kolab_FreeBusy_Dr
 
         /* Retrieve the server configuration */
         try {
-            $server = $db->fetch(sprintf('k=kolab,%s',
-                                         $db->getBaseUid()),
-                                 'Horde_Kolab_Server_Object_Kolab_Server');
+            $server = $db->fetch(
+                sprintf(
+                    'k=kolab,%s',
+                    $db->getBaseUid()
+                ),
+                'Horde_Kolab_Server_Object_Kolab_Server'
+            );
             $this->server_object = $server;
         } catch (Horde_Kolab_Server_Exception $e) {
             Horde::log(sprintf("Failed fetching the k=kolab configuration object. Error was: %s", $e->getMessage()), 'ERR');
@@ -163,8 +168,8 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Kolab extends Horde_Kolab_FreeBusy_Dr
         }
         if (!$odn) {
             $idx = strpos($this->user, '@');
-            if($idx !== false) {
-                $domain = substr($this->user, $idx+1);
+            if ($idx !== false) {
+                $domain = substr($this->user, $idx + 1);
                 Horde::log(sprintf("Trying to append %s to %s", $domain, $this->owner), 'DEBUG');
                 $odn = $odn = $db->uidForIdOrMail($this->owner . '@' . $domain);
             }
@@ -203,11 +208,11 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Kolab extends Horde_Kolab_FreeBusy_Dr
      *
      * @return string The IMAP folder we should access.
      */
-    function _getImapFolder()
+    public function _getImapFolder()
     {
         $userdom = false;
         $ownerdom = false;
-        if (ereg( '(.*)@(.*)', $this->user, $regs)) {
+        if (ereg('(.*)@(.*)', $this->user, $regs)) {
             // Regular user
             $user = $regs[1];
             $userdom  = $regs[2];
@@ -215,7 +220,7 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Kolab extends Horde_Kolab_FreeBusy_Dr
             $user = $this->user;
         }
 
-        if(ereg( '(.*)@(.*)', $this->owner, $regs)) {
+        if (ereg('(.*)@(.*)', $this->owner, $regs)) {
             // Regular owner
             $owner = $regs[1];
             $ownerdom = $regs[2];
@@ -223,7 +228,7 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Kolab extends Horde_Kolab_FreeBusy_Dr
             $owner = $this->owner;
         }
 
-        $fldrcomp = array();
+        $fldrcomp = [];
         if ($user == $owner) {
             $fldrcomp[] = 'INBOX';
         } else {

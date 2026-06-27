@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This provider fetches the data from a remote server by redirecting.
  *
@@ -13,7 +14,7 @@
 /**
  * This provider fetches the data from a remote server by redirecting.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If
  * you did not receive this file, see
@@ -24,8 +25,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Provider_Remote_Redirect
-extends Horde_Kolab_FreeBusy_Provider_Remote
+class Horde_Kolab_FreeBusy_Provider_Remote_Redirect extends Horde_Kolab_FreeBusy_Provider_Remote
 {
     /**
      * Trigger a resource.
@@ -37,9 +37,8 @@ extends Horde_Kolab_FreeBusy_Provider_Remote
      */
     public function trigger(
         Horde_Controller_Response $response,
-        $params = array()
-    )
-    {
+        $params = []
+    ) {
         $this->_redirect($response);
     }
 
@@ -53,9 +52,8 @@ extends Horde_Kolab_FreeBusy_Provider_Remote
      */
     public function fetch(
         Horde_Controller_Response $response,
-        $params = array()
-    )
-    {
+        $params = []
+    ) {
         $this->_redirect($response);
     }
 
@@ -81,9 +79,8 @@ extends Horde_Kolab_FreeBusy_Provider_Remote
      */
     public function delete(
         Horde_Controller_Response $response,
-        $params = array()
-    )
-    {
+        $params = []
+    ) {
         throw new Horde_Kolab_FreeBusy_Exception(
             'Action "regenerate" not supported for remote servers!'
         );
@@ -99,9 +96,8 @@ extends Horde_Kolab_FreeBusy_Provider_Remote
      */
     public function regenerate(
         Horde_Controller_Response $response,
-        $params = array()
-    )
-    {
+        $params = []
+    ) {
         throw new Horde_Kolab_FreeBusy_Exception(
             'Action "regenerate" not supported for remote servers!'
         );

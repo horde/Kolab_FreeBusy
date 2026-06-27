@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Test the Kolab resource handler.
  *
@@ -14,7 +15,7 @@
 /**
  * Test the Kolab resource handler.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -24,9 +25,9 @@
  * @subpackage UnitTests
  * @author     Gunnar Wrobel <wrobel@pardus.de>
  * @license    http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
-class Horde_Kolab_FreeBusy_Unit_Resource_Event_KolabTest
-extends PHPUnit_Framework_TestCase
+class Horde_Kolab_FreeBusy_Unit_Resource_Event_KolabTest extends PHPUnit_Framework_TestCase
 {
     public function setUp()
     {
@@ -49,18 +50,18 @@ extends PHPUnit_Framework_TestCase
         $folder = $this->_getFolder();
         $folder->expects($this->once())
             ->method('getXfbaccess')
-            ->will($this->returnValue(array('a' => 'a')));
+            ->will($this->returnValue(['a' => 'a']));
         $resource = new Horde_Kolab_FreeBusy_Resource_Event_Kolab($folder);
-        $this->assertEquals(array('a' => 'a'), $resource->getAttributeAcl());
+        $this->assertEquals(['a' => 'a'], $resource->getAttributeAcl());
     }
 
     public function testMethodListeventsHasResultArrayEmptyIfThereAreNoEventsInTheGivenTimeSpan()
     {
-        $objects = array();
+        $objects = [];
         $resource = $this->_getData($objects);
         $start = new Horde_Date();
         $end = new Horde_Date();
-        $this->assertEquals(array(), $resource->listEvents($start, $end));
+        $this->assertEquals([], $resource->listEvents($start, $end));
     }
 
     public function testMethodListeventsHasResultArrayTheEventsInTheGivenTimeSpan()
@@ -68,19 +69,19 @@ extends PHPUnit_Framework_TestCase
         $rec_start = new Horde_Date('2009-12-12 10:00:00');
         $rec_end   = new Horde_Date('2009-12-12 14:00:00');
 
-        $objects = array(
-            array(
+        $objects = [
+            [
                 'uid' => 1,
                 'sensitivity' => 'public',
                 'start-date' => $rec_start->timestamp(),
                 'end-date'   => $rec_end->timestamp(),
-                'recurrence' => array(
+                'recurrence' => [
                     'interval' => 1,
                     'cycle'    => 'daily',
-                    'range-type' => 'none'
-                )
-            )
-        );
+                    'range-type' => 'none',
+                ],
+            ],
+        ];
         $resource = $this->_getData($objects);
         $start = new Horde_Date('2009-12-13 0:00:00');
         $end = new Horde_Date('2009-12-14 0:00:00');
@@ -100,7 +101,12 @@ extends PHPUnit_Framework_TestCase
     private function _getData(array $objects)
     {
         $data = $this->getMock(
-            'Horde_Kolab_Storage_Data', array(), array(), '', false, false
+            'Horde_Kolab_Storage_Data',
+            [],
+            [],
+            '',
+            false,
+            false
         );
         $data->expects($this->once())
             ->method('getObjects')

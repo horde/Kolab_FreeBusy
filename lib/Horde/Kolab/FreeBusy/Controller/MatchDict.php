@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Generates the match dictionary for the incoming request.
  *
@@ -13,7 +14,7 @@
 /**
  * Generates the match dictionary for the incoming request.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -51,9 +52,9 @@ class Horde_Kolab_FreeBusy_Controller_MatchDict
      * Constructor
      */
     public function __construct(
-        Horde_Routes_Mapper $mapper, Horde_Controller_Request $request
-    )
-    {
+        Horde_Routes_Mapper $mapper,
+        Horde_Controller_Request $request
+    ) {
         $this->_mapper = $mapper;
         $this->_request = $request;
     }

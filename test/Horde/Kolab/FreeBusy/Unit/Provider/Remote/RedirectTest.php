@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Test the remote redirect provider.
  *
@@ -14,7 +15,7 @@
 /**
  * Test the remote redirect provider.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -24,9 +25,9 @@
  * @subpackage UnitTests
  * @author     Gunnar Wrobel <wrobel@pardus.de>
  * @license    http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
-class Horde_Kolab_FreeBusy_Unit_Provider_Remote_RedirectTest
-extends Horde_Kolab_FreeBusy_TestCase
+class Horde_Kolab_FreeBusy_Unit_Provider_Remote_RedirectTest extends Horde_Kolab_FreeBusy_TestCase
 {
     public function testTriggerRedirects()
     {
@@ -54,7 +55,7 @@ extends Horde_Kolab_FreeBusy_TestCase
 
     public function testExtendedTriggerUrl()
     {
-        $headers = $this->_trigger(array('extended' => true))->getHeaders();
+        $headers = $this->_trigger(['extended' => true])->getHeaders();
         $this->assertEquals(
             'https://example.com/freebusy/trigger/remote%40example.org/test.pxfb',
             $headers['Location']
@@ -63,7 +64,7 @@ extends Horde_Kolab_FreeBusy_TestCase
 
     public function testExtendedFetchUrl()
     {
-        $headers = $this->_fetch(array('extended' => true))->getHeaders();
+        $headers = $this->_fetch(['extended' => true])->getHeaders();
         $this->assertEquals(
             'https://example.com/freebusy/remote%40example.org.xfb',
             $headers['Location']
@@ -88,7 +89,7 @@ extends Horde_Kolab_FreeBusy_TestCase
         $this->_provider('')->regenerate($response);
     }
 
-    private function _trigger($params = array())
+    private function _trigger($params = [])
     {
         $response = new Horde_Controller_Response();
         if (!empty($params['extended'])) {
@@ -100,7 +101,7 @@ extends Horde_Kolab_FreeBusy_TestCase
         return $response;
     }
 
-    private function _fetch($params = array())
+    private function _fetch($params = [])
     {
         $response = new Horde_Controller_Response();
         if (!empty($params['extended'])) {
@@ -117,7 +118,8 @@ extends Horde_Kolab_FreeBusy_TestCase
         $request = new Horde_Controller_Request_Mock();
         $request->setPath($path);
         return new Horde_Kolab_FreeBusy_Provider_Remote_Redirect(
-            $this->getRemoteOwner(), $request
+            $this->getRemoteOwner(),
+            $request
         );
     }
 }

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The Kolab backend for the free/busy export.
  *
@@ -14,8 +15,8 @@
 /**
  * The Kolab backend for the free/busy export.
  *
- * Copyright 2004-2010 Klarälvdalens Datakonsult AB
- * Copyright 2010-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
+ * Copyright 2010-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If
  * you did not receive this file, see
@@ -27,8 +28,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Export_Freebusy_Backend_Kolab
-implements Horde_Kolab_FreeBusy_Export_Freebusy_Backend
+class Horde_Kolab_FreeBusy_Export_Freebusy_Backend_Kolab implements Horde_Kolab_FreeBusy_Export_Freebusy_Backend
 {
     public function getProductId()
     {

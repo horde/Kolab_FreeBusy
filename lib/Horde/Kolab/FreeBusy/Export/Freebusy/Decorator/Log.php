@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Logs exporting free/busy data.
  *
@@ -13,7 +14,7 @@
 /**
  * Logs exporting free/busy data.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If
  * you did not receive this file, see
@@ -61,10 +62,11 @@ class Horde_Kolab_FreeBusy_Export_Freebusy_Decorator_Log
     public function export()
     {
         $this->_logger->debug(
-            sprintf('Exporting free/busy data for resource %s from %s to %s',
-                    $this->_export->getResourceName(),
-                    $this->_export->getStart()->timestamp(),
-                    $this->_export->getEnd()->timestamp()
+            sprintf(
+                'Exporting free/busy data for resource %s from %s to %s',
+                $this->_export->getResourceName(),
+                $this->_export->getStart()->timestamp(),
+                $this->_export->getEnd()->timestamp()
             )
         );
 

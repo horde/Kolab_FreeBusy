@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The anonymous user.
  *
@@ -13,7 +14,7 @@
 /**
  * The anonymous user.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -24,8 +25,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_User_Anonymous
-implements Horde_Kolab_FreeBusy_User
+class Horde_Kolab_FreeBusy_User_Anonymous implements Horde_Kolab_FreeBusy_User
 {
     /**
      * Return the primary id of the user accessing the system.
@@ -64,7 +64,7 @@ implements Horde_Kolab_FreeBusy_User
      */
     public function getGroups()
     {
-        return array();
+        return [];
     }
 
     /**

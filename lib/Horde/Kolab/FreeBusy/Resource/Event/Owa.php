@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This class allows fetching free/busy information from a Microsoft Exchange
  * server via OWA.
@@ -16,8 +17,8 @@
  * This class allows fetching free/busy information from a Microsoft Exchange
  * server via OWA.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
- * Copyright 2011 Kolab Systems AG
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Kolab Systems AG
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -29,8 +30,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Resource_Event_Owa
-implements Horde_Kolab_FreeBusy_Resource_Event
+class Horde_Kolab_FreeBusy_Resource_Event_Owa implements Horde_Kolab_FreeBusy_Resource_Event
 {
     /**
      * The owner of the free/busy data.
@@ -59,9 +59,9 @@ implements Horde_Kolab_FreeBusy_Resource_Event
      * @param Horde_Kolab_FreeBusy_Owner_Freebusy $owner  The resource owner.
      */
     public function __construct(
-        Horde_Kolab_FreeBusy_Owner $owner, $params = array()
-    )
-    {
+        Horde_Kolab_FreeBusy_Owner $owner,
+        $params = []
+    ) {
         if (!isset($params['url'])) {
             throw new Horde_Kolab_FreeBusy_Exception(
                 'The URL for the exchange server has been left undefined!'
@@ -126,7 +126,7 @@ implements Horde_Kolab_FreeBusy_Resource_Event
      */
     public function getAcl()
     {
-        return array();
+        return [];
     }
 
     /**
@@ -143,7 +143,7 @@ implements Horde_Kolab_FreeBusy_Resource_Event
      */
     public function getAttributeAcl()
     {
-        return array();
+        return [];
     }
 
     /**
@@ -158,19 +158,19 @@ implements Horde_Kolab_FreeBusy_Resource_Event
      */
     public function listEvents(Horde_Date $startDate, Horde_Date $endDate)
     {
-        $url = $this->_params['url'] . '/public/?cmd=freebusy'.
-            '&start=' . $startDate->format('c') .
-            '&end=' . $endDate->format('c') .
-            '&interval=' . $this->_params['interval'] .
-            '&u=SMTP:' . $this->_owner->getOwner();
-        
+        $url = $this->_params['url'] . '/public/?cmd=freebusy'
+            . '&start=' . $startDate->format('c')
+            . '&end=' . $endDate->format('c')
+            . '&interval=' . $this->_params['interval']
+            . '&u=SMTP:' . $this->_owner->getOwner();
+
         $response = $this->_client->get(
             $url,
-            array(
-                'User-Agent' => 'Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.2; .NET CLR 1.1.4322)'
-            )
+            [
+                'User-Agent' => 'Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.2; .NET CLR 1.1.4322)',
+            ]
         );
-        if ($response->code !== 200) { 
+        if ($response->code !== 200) {
             throw new Horde_Kolab_FreeBusy_Exception_NotFound(
                 sprintf('Unable to fetch free/busy information from %s', $url)
             );
@@ -179,12 +179,14 @@ implements Horde_Kolab_FreeBusy_Resource_Event
             $response->getStream()
         );
         $result = $owa->convert(
-            $startDate, $endDate, $this->_params['interval']
+            $startDate,
+            $endDate,
+            $this->_params['interval']
         );
         if (!isset($result[$this->_owner->getOwner()])) {
-            return array();
+            return [];
         }
-        $events = array();
+        $events = [];
         foreach ($result[$this->_owner->getOwner()] as $item) {
             $events[] = new Horde_Kolab_FreeBusy_Object_Event($item);
         }

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Provides simple views.
  *
@@ -8,7 +9,7 @@
 /**
  * The Horde_Kolab_FreeBusy_View:: class renders data.
  *
- * Copyright 2004-2008 Klarälvdalens Datakonsult AB
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -17,21 +18,21 @@
  * @author  Steffen Hansen <steffen@klaralvdalens-datakonsult.se>
  * @package Kolab_FreeBusy
  */
-class Horde_Kolab_FreeBusy_View {
-
+class Horde_Kolab_FreeBusy_View
+{
     /**
      * The data that should get rendered.
      *
      * @var array
      */
-    var $_data;
+    public $_data;
 
     /**
      * Constructor.
      *
      * @param array $data The data to display
      */
-    function Horde_Kolab_FreeBusy_View(&$data)
+    public function Horde_Kolab_FreeBusy_View(&$data)
     {
         $this->_data = $data;
     }
@@ -39,7 +40,7 @@ class Horde_Kolab_FreeBusy_View {
     /**
      * Render the data.
      */
-    function render()
+    public function render()
     {
         echo 'Not implemented!';
     }
@@ -48,7 +49,7 @@ class Horde_Kolab_FreeBusy_View {
 /**
  * The Horde_Kolab_FreeBusy_View_vfb:: class renders free/busy data.
  *
- * Copyright 2004-2008 Klarälvdalens Datakonsult AB
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -57,28 +58,28 @@ class Horde_Kolab_FreeBusy_View {
  * @author  Steffen Hansen <steffen@klaralvdalens-datakonsult.se>
  * @package Kolab_FreeBusy
  */
-class Horde_Kolab_FreeBusy_View_vfb extends Horde_Kolab_FreeBusy_View {
-
+class Horde_Kolab_FreeBusy_View_vfb extends Horde_Kolab_FreeBusy_View
+{
     /**
      * The free/busy data that should be displayed.
      *
      * @var Horde_Icalendar
      */
-    var $_vfb;
+    public $_vfb;
 
     /**
      * Current timestamp.
      *
      * @var int
      */
-    var $_ts;
+    public $_ts;
 
     /**
      * Constructor.
      *
      * @param Horde_Icalendar $vfb The free/busy data to display.
      */
-    function Horde_Kolab_FreeBusy_View_vfb(&$data)
+    public function Horde_Kolab_FreeBusy_View_vfb(&$data)
     {
 
         $data['vfb'] = $data['fb']->exportvCalendar();
@@ -106,7 +107,7 @@ class Horde_Kolab_FreeBusy_View_vfb extends Horde_Kolab_FreeBusy_View {
      *
      * @param string $content File name of the offered file.
      */
-    function render()
+    public function render()
     {
         global $conf;
 
@@ -161,7 +162,7 @@ define('FREEBUSY_ERROR_SERVER', 2);
  * The Horde_Kolab_FreeBusy_View_error:: class provides error pages for the
  * Kolab free/busy system.
  *
- * Copyright 2004-2008 Klarälvdalens Datakonsult AB
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -170,23 +171,23 @@ define('FREEBUSY_ERROR_SERVER', 2);
  * @author  Steffen Hansen <steffen@klaralvdalens-datakonsult.se>
  * @package Kolab_FreeBusy
  */
-class Horde_Kolab_FreeBusy_View_error extends Horde_Kolab_FreeBusy_View {
-
+class Horde_Kolab_FreeBusy_View_error extends Horde_Kolab_FreeBusy_View
+{
     /**
      * Display the error information.
      */
-    function render()
+    public function render()
     {
         switch ($this->_data['type']) {
-        case FREEBUSY_ERROR_NOTFOUND:
-            $this->notFound($this->_data['error']);
-            exit(1);
-        case FREEBUSY_ERROR_UNAUTHORIZED:
-            $this->unauthorized($this->_data['error']);
-            exit(1);
-        case FREEBUSY_ERROR_SERVER:
-            $this->serverError($this->_data['error']);
-            exit(1);
+            case FREEBUSY_ERROR_NOTFOUND:
+                $this->notFound($this->_data['error']);
+                exit(1);
+            case FREEBUSY_ERROR_UNAUTHORIZED:
+                $this->unauthorized($this->_data['error']);
+                exit(1);
+            case FREEBUSY_ERROR_SERVER:
+                $this->serverError($this->_data['error']);
+                exit(1);
         }
     }
 
@@ -195,9 +196,9 @@ class Horde_Kolab_FreeBusy_View_error extends Horde_Kolab_FreeBusy_View {
      *
      * @param PEAR_Error $error    The error.
      */
-    function notFound($error)
+    public function notFound($error)
     {
-        $headers = array('HTTP/1.0 404 Not Found');
+        $headers = ['HTTP/1.0 404 Not Found'];
         if (isset($_SERVER['REQUEST_URI'])) {
             $url = htmlentities($_SERVER['REQUEST_URI']);
         } else {
@@ -213,7 +214,7 @@ class Horde_Kolab_FreeBusy_View_error extends Horde_Kolab_FreeBusy_View {
      *
      * @param PEAR_Error $error    The error.
      */
-    function unauthorized($error)
+    public function unauthorized($error)
     {
         global $conf;
 
@@ -223,11 +224,16 @@ class Horde_Kolab_FreeBusy_View_error extends Horde_Kolab_FreeBusy_View {
             $email_domain = 'localhost';
         }
 
-        $headers = array('WWW-Authenticate: Basic realm="freebusy-' . $email_domain . '"',
-                         'HTTP/1.0 401 Unauthorized');
+        $headers = ['WWW-Authenticate: Basic realm="freebusy-' . $email_domain . '"',
+            'HTTP/1.0 401 Unauthorized'];
 
-        $this->_errorPage($error, $headers, Horde_Kolab_FreeBusy_Translation::t("401 Unauthorized"), Horde_Kolab_FreeBusy_Translation::t("Unauthorized"),
-                  Horde_Kolab_FreeBusy_Translation::t("You are not authorized to access the requested URL."));
+        $this->_errorPage(
+            $error,
+            $headers,
+            Horde_Kolab_FreeBusy_Translation::t("401 Unauthorized"),
+            Horde_Kolab_FreeBusy_Translation::t("Unauthorized"),
+            Horde_Kolab_FreeBusy_Translation::t("You are not authorized to access the requested URL.")
+        );
     }
 
     /**
@@ -235,16 +241,21 @@ class Horde_Kolab_FreeBusy_View_error extends Horde_Kolab_FreeBusy_View {
      *
      * @param PEAR_Error $error    The error.
      */
-    function serverError($error)
+    public function serverError($error)
     {
-        $headers = array('HTTP/1.0 500 Server Error');
+        $headers = ['HTTP/1.0 500 Server Error'];
         if (isset($_SERVER['REQUEST_URI'])) {
             $url = htmlentities($_SERVER['REQUEST_URI']);
         } else {
             $url = '/';
         }
-        $this->_errorPage($error, $headers, Horde_Kolab_FreeBusy_Translation::t("500 Server Error"), Horde_Kolab_FreeBusy_Translation::t("Error"),
-                  htmlentities($$url));
+        $this->_errorPage(
+            $error,
+            $headers,
+            Horde_Kolab_FreeBusy_Translation::t("500 Server Error"),
+            Horde_Kolab_FreeBusy_Translation::t("Error"),
+            htmlentities($$url)
+        );
     }
 
     /**
@@ -256,7 +267,7 @@ class Horde_Kolab_FreeBusy_View_error extends Horde_Kolab_FreeBusy_View {
      * @param string     $headline The headline of the page
      * @param string     $body     The message to display on the page
      */
-    function _errorPage($error, $headers, $title, $headline, $body)
+    public function _errorPage($error, $headers, $title, $headline, $body)
     {
         global $conf;
 
@@ -276,8 +287,7 @@ class Horde_Kolab_FreeBusy_View_error extends Horde_Kolab_FreeBusy_View {
             Horde::log($error, 'ERR');
         }
         echo "<hr>\n";
-        echo isset($_SERVER['SERVER_SIGNATURE'])?$_SERVER['SERVER_SIGNATURE']:'' . "\n";
+        echo $_SERVER['SERVER_SIGNATURE'] ?? '' . "\n";
         echo "</body></html>\n";
     }
 }
-

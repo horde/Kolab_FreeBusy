@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This interface represents a user from the user database.
  *
@@ -13,7 +14,7 @@
 /**
  * This interface represents a user from the user database.
  *
- * Copyright 2010 Kolab Systems AG
+ * Copyright 2010-2026 Kolab Systems AG
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -98,7 +99,8 @@ abstract class Horde_Kolab_FreeBusy_UserDb_User_Kolab
     protected function fetchUser($user)
     {
         return $this->_fetch(
-            $this->_db->search->searchGuidForUidOrMail($user), $user
+            $this->_db->search->searchGuidForUidOrMail($user),
+            $user
         );
     }
 
@@ -129,7 +131,8 @@ abstract class Horde_Kolab_FreeBusy_UserDb_User_Kolab
     protected function fetchUserByPrimaryId($mail)
     {
         return $this->_fetch(
-            $this->_db->search->searchGuidForMail($mail), $mail
+            $this->_db->search->searchGuidForMail($mail),
+            $mail
         );
     }
 

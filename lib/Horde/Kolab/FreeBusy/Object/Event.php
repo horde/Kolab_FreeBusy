@@ -1,4 +1,5 @@
 <?php
+
 /**
  * A reduced event representation derived from the Kronolith event
  * representation.
@@ -17,9 +18,9 @@
  * A reduced event representation derived from the Kronolith event
  * representation.
  *
- * Copyright 1999-2017 Horde LLC (http://www.horde.org/)
- * Copyright 2004-2008 Klarälvdalens Datakonsult AB
- * Copyright 2011 Kolab Systems AG
+ * Copyright 1999-2026 Horde LLC (http://www.horde.org/)
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
+ * Copyright 2011-2026 Kolab Systems AG
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -31,17 +32,17 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Object_Event {
-
+class Horde_Kolab_FreeBusy_Object_Event
+{
     /** Event status */
-    const STATUS_NONE        = 'none';
-    const STATUS_UNKNOWN     = 'unknown';
-    const STATUS_BUSY        = 'busy';
-    const STATUS_TENTATIVE   = 'tentative';
-    const STATUS_OUTOFOFFICE = 'outofoffice';
-    const STATUS_FREE        = 'free';
-    const STATUS_CONFIRMED   = 'confirmed';
-    const STATUS_CANCELLED   = 'cancelled';
+    public const STATUS_NONE        = 'none';
+    public const STATUS_UNKNOWN     = 'unknown';
+    public const STATUS_BUSY        = 'busy';
+    public const STATUS_TENTATIVE   = 'tentative';
+    public const STATUS_OUTOFOFFICE = 'outofoffice';
+    public const STATUS_FREE        = 'free';
+    public const STATUS_CONFIRMED   = 'confirmed';
+    public const STATUS_CANCELLED   = 'cancelled';
 
     /**
      * The driver unique identifier for this event.
@@ -123,9 +124,9 @@ class Horde_Kolab_FreeBusy_Object_Event {
             $this->_location = $event['location'];
         }
 
-        if (isset($event['sensitivity']) && 
-            ($event['sensitivity'] == 'private' ||
-             $event['sensitivity'] == 'confidential')) {
+        if (isset($event['sensitivity'])
+            && ($event['sensitivity'] == 'private'
+             || $event['sensitivity'] == 'confidential')) {
             $this->_private = true;
         }
 
@@ -153,8 +154,8 @@ class Horde_Kolab_FreeBusy_Object_Event {
     public function recursIn(Horde_Date $startDate, Horde_Date $endDate)
     {
         $next = $this->_recurrence->nextRecurrence($startDate);
-        while ($next !== false &&
-               $this->_recurrence->hasException($next->year, $next->month, $next->mday)) {
+        while ($next !== false
+               && $this->_recurrence->hasException($next->year, $next->month, $next->mday)) {
             $next->mday++;
             $next = $this->_recurrence->nextRecurrence($next);
         }
@@ -163,8 +164,8 @@ class Horde_Kolab_FreeBusy_Object_Event {
             $duration = $next->timestamp() - $this->_start->timestamp();
             $next_end = new Horde_Date($this->_end->timestamp() + $duration);
 
-            if ((!(($endDate->compareDateTime($next) < 0) ||
-                   ($startDate->compareDateTime($next_end) > 0)))) {
+            if ((!(($endDate->compareDateTime($next) < 0)
+                   || ($startDate->compareDateTime($next_end) > 0)))) {
                 return true;
             }
         }
@@ -178,8 +179,8 @@ class Horde_Kolab_FreeBusy_Object_Event {
      */
     public function recurs()
     {
-        return isset($this->_recurrence) &&
-            !$this->_recurrence->hasRecurType(Horde_Date_Recurrence::RECUR_NONE);
+        return isset($this->_recurrence)
+            && !$this->_recurrence->hasRecurType(Horde_Date_Recurrence::RECUR_NONE);
     }
 
     /**
@@ -210,11 +211,11 @@ class Horde_Kolab_FreeBusy_Object_Event {
      */
     public function getEncodedInformation()
     {
-        return array(
+        return [
             'X-UID'      => base64_encode($this->_event_id),
             'X-SUMMARY'  => base64_encode($this->_private ? '' : $this->_title),
-            'X-LOCATION' => base64_encode($this->_private ? '' : $this->_location)
-        );
+            'X-LOCATION' => base64_encode($this->_private ? '' : $this->_location),
+        ];
     }
 
     /**
@@ -230,13 +231,13 @@ class Horde_Kolab_FreeBusy_Object_Event {
     public function getBusyTimes(Horde_Date $startDate, Horde_Date $endDate)
     {
         if (!$this->recurs()) {
-            if ($startDate->compareDateTime($this->_start) > 0 ||
-                $endDate->compareDateTime($this->_start) < 0) {
-                return array();
+            if ($startDate->compareDateTime($this->_start) > 0
+                || $endDate->compareDateTime($this->_start) < 0) {
+                return [];
             }
-            return array($this->_start->timestamp());
+            return [$this->_start->timestamp()];
         } else {
-            $result = array();
+            $result = [];
             $next = $this->_recurrence->nextRecurrence($startDate);
             while ($next) {
                 if ($endDate->compareDateTime($next) < 0) {

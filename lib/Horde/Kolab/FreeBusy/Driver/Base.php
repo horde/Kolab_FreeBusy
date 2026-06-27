@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The Kolab implementation of the free/busy system.
  *
@@ -16,7 +17,7 @@
  * Free/Busy application. It also provides the entry point into the the Horde
  * MVC system and allows to dispatch a request.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -42,15 +43,17 @@ class Horde_Kolab_FreeBusy_Driver_Base
      *
      * @param array       $params        Any additional options
      */
-    public function __construct($callee = null, $callee_part = null,
-                                $logger = null)
-    {
+    public function __construct(
+        $callee = null,
+        $callee_part = null,
+        $logger = null
+    ) {
 
         if (!empty($callee)) {
-            list($this->callee, $this->remote) = $this->handleCallee($callee);
+            [$this->callee, $this->remote] = $this->handleCallee($callee);
         }
         if (!empty($callee_part)) {
-            list($this->callee, $this->remote, $this->part) = $this->handleCallee($callee_part);
+            [$this->callee, $this->remote, $this->part] = $this->handleCallee($callee_part);
         }
 
         $this->logger = $logger;
@@ -67,8 +70,8 @@ class Horde_Kolab_FreeBusy_Driver_Base
     public static function factory($provider)
     {
         $class       = 'Horde_Kolab_FreeBusy_Driver_Freebusy_Kolab';
-        $callee      = isset($provider->callee) ? $provider->callee : null;
-        $callee_part = isset($provider->callee_part) ? $provider->callee_part : null;
+        $callee      = $provider->callee ?? null;
+        $callee_part = $provider->callee_part ?? null;
         $driver      = new $class($callee, $callee_part, $provider->logger);
         return $driver;
     }
@@ -88,8 +91,10 @@ class Horde_Kolab_FreeBusy_Driver_Base
         }
 
         if (!$this->_authenticated) {
-            return PEAR::raiseError(sprintf(Horde_Kolab_FreeBusy_Translation::t("Invalid authentication for user %s!"),
-                                            $this->user));
+            return PEAR::raiseError(sprintf(
+                Horde_Kolab_FreeBusy_Translation::t("Invalid authentication for user %s!"),
+                $this->user
+            ));
         }
         return true;
     }

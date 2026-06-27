@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Logs access to the export system.
  *
@@ -14,7 +15,7 @@
 /**
  * Logs access to the export system.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -26,8 +27,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_User_Decorator_Log
-implements Horde_Kolab_FreeBusy_User
+class Horde_Kolab_FreeBusy_User_Decorator_Log implements Horde_Kolab_FreeBusy_User
 {
     /**
      * The decorated user.
@@ -63,12 +63,11 @@ implements Horde_Kolab_FreeBusy_User
         Horde_Kolab_FreeBusy_User $user,
         Horde_Controller_Request $request,
         $logger
-    )
-    {
+    ) {
         $this->_user   = $user;
         $this->_logger = $logger;
         $vars = $request->getServerVars();
-        $this->_remote = isset($vars['REMOTE_ADDR']) ? $vars['REMOTE_ADDR'] : 'unknown';
+        $this->_remote = $vars['REMOTE_ADDR'] ?? 'unknown';
     }
 
     /**

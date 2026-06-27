@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The free/busy Kolab backend.
  *
@@ -15,8 +16,8 @@
 /**
  * The free/busy Kolab backend.
  *
- * Copyright 2004-2008 Klarälvdalens Datakonsult AB
- * Copyright 2008-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
+ * Copyright 2008-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -29,9 +30,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Resource_Event_Kolab
-extends Horde_Kolab_FreeBusy_Resource_Kolab
-implements Horde_Kolab_FreeBusy_Resource_Event
+class Horde_Kolab_FreeBusy_Resource_Event_Kolab extends Horde_Kolab_FreeBusy_Resource_Kolab implements Horde_Kolab_FreeBusy_Resource_Event
 {
     /**
      * Constructor.
@@ -49,7 +48,8 @@ implements Horde_Kolab_FreeBusy_Resource_Event
             throw new Horde_Kolab_FreeBusy_Exception(
                 sprintf(
                     'Resource %s has type "%s" not "event"!',
-                    $folder->getName(), $folder->getType()
+                    $folder->getName(),
+                    $folder->getType()
                 )
             );
         }
@@ -105,7 +105,7 @@ implements Horde_Kolab_FreeBusy_Resource_Event
         $startts = $startDate->timestamp();
         $endts = $endDate->timestamp();
 
-        $result = array();
+        $result = [];
 
         /**
          * PERFORMANCE START
@@ -120,10 +120,10 @@ implements Horde_Kolab_FreeBusy_Resource_Event
          * actually lies in the time span or it recurs in which case the
          * calculations are more complex).
          */
-        foreach($objects as $object) {
+        foreach ($objects as $object) {
             /* check if event period intersects with given period */
-            if (!(($object['start-date'] > $endts) ||
-                  ($object['end-date'] < $startts))) {
+            if (!(($object['start-date'] > $endts)
+                  || ($object['end-date'] < $startts))) {
                 $result[] = new Horde_Kolab_FreeBusy_Object_Event($object);
                 continue;
             }
@@ -137,7 +137,7 @@ implements Horde_Kolab_FreeBusy_Resource_Event
             }
         }
         /** PERFORMANCE END */
-         
+
         return $result;
     }
 }

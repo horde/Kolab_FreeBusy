@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This class represents a Kolab freebusy owner.
  *
@@ -13,7 +14,7 @@
 /**
  * This class represents a Kolab freebusy owner.
  *
- * Copyright 2010-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2010-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -24,8 +25,4 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Freebusy_Owner_Kolab
-extends Horde_Kolab_FreeBusy_Owner_Kolab
-implements Horde_Kolab_FreeBusy_Freebusy_Owner
-{
-}
+class Horde_Kolab_FreeBusy_Freebusy_Owner_Kolab extends Horde_Kolab_FreeBusy_Owner_Kolab implements Horde_Kolab_FreeBusy_Freebusy_Owner {}

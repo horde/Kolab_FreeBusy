@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Test retrieving the folder parameter.
  *
@@ -14,7 +15,7 @@
 /**
  * Test retrieving the folder parameter.
  *
- * Copyright 2010-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2010-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -24,9 +25,9 @@
  * @subpackage UnitTests
  * @author     Gunnar Wrobel <wrobel@pardus.de>
  * @license    http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
-class Horde_Kolab_FreeBusy_Unit_Freebusy_Params_FolderTest
-extends Horde_Kolab_FreeBusy_TestCase
+class Horde_Kolab_FreeBusy_Unit_Freebusy_Params_FolderTest extends Horde_Kolab_FreeBusy_TestCase
 {
     public function testGetFolder()
     {

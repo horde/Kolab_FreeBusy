@@ -1,5 +1,7 @@
 <?php
+
 use Horde\Injector\Injector;
+
 /**
  * Specific factory methods for the free/busy export from a Kolab backend.
  *
@@ -14,7 +16,7 @@ use Horde\Injector\Injector;
 /**
  * Specific factory methods for the free/busy export from a Kolab backend.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -25,8 +27,7 @@ use Horde\Injector\Injector;
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Freebusy_Factory_Kolab
-extends Horde_Kolab_FreeBusy_Freebusy_Factory_Base
+class Horde_Kolab_FreeBusy_Freebusy_Factory_Kolab extends Horde_Kolab_FreeBusy_Freebusy_Factory_Base
 {
     /**
      * Constructor.
@@ -49,9 +50,7 @@ extends Horde_Kolab_FreeBusy_Freebusy_Factory_Base
      *
      * @throws Horde_Exception
      */
-    public function getUser()
-    {
-    }
+    public function getUser() {}
 
     /**
      * Provide configuration settings for Horde_Kolab_Storage.
@@ -60,7 +59,7 @@ extends Horde_Kolab_FreeBusy_Freebusy_Factory_Base
      */
     public function getStorageConfiguration()
     {
-        $configuration = array();
+        $configuration = [];
 
         //@todo: Update configuration parameters
         if (!empty($GLOBALS['conf']['kolab']['imap'])) {
@@ -84,14 +83,14 @@ extends Horde_Kolab_FreeBusy_Freebusy_Factory_Base
         $owner = $this->_injector->getInstance('Horde_Kolab_FreeBusy_Owner');
         $user  = $this->_injector->getInstance('Horde_Kolab_FreeBusy_Param_User');
 
-        list($user, $pass) = $user->getCredentials();
+        [$user, $pass] = $user->getCredentials();
 
-        $params = array(
+        $params = [
             'hostspec' => $owner->getResourceServer(),
             'username' => $user,
             'password' => $pass,
-            'secure'   => true
-        );
+            'secure'   => true,
+        ];
 
         $imap = Horde_Imap_Client::factory('socket', $params);
 
@@ -119,7 +118,7 @@ extends Horde_Kolab_FreeBusy_Freebusy_Factory_Base
         $name = $this->_injector
             ->getInstance('Horde_Kolab_FreeBusy_Params_Freebusy_Resource_Kolab')
             ->getResourceId();
-        
+
     }
 
     /**

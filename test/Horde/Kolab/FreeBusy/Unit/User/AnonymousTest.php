@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Test the anonymous user.
  *
@@ -14,7 +15,7 @@
 /**
  * Test the anonymous user.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -24,9 +25,9 @@
  * @subpackage UnitTests
  * @author     Gunnar Wrobel <wrobel@pardus.de>
  * @license    http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
-class Horde_Kolab_FreeBusy_Unit_User_AnonymousTest
-extends PHPUnit_Framework_TestCase
+class Horde_Kolab_FreeBusy_Unit_User_AnonymousTest extends PHPUnit_Framework_TestCase
 {
     public function testGetPrimaryId()
     {
@@ -40,7 +41,7 @@ extends PHPUnit_Framework_TestCase
 
     public function testGetGroups()
     {
-        $this->assertEquals(array(), $this->_getUser()->getGroups());
+        $this->assertEquals([], $this->_getUser()->getGroups());
     }
 
     public function testIsAuthenticated()

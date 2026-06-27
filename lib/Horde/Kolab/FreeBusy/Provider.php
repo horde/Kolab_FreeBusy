@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The provider definition.
  *
@@ -13,7 +14,7 @@
 /**
  * The provider definition.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If
  * you did not receive this file, see
@@ -36,7 +37,7 @@ interface Horde_Kolab_FreeBusy_Provider
      */
     public function trigger(
         Horde_Controller_Response $response,
-        $params = array()
+        $params = []
     );
 
     /**
@@ -49,7 +50,7 @@ interface Horde_Kolab_FreeBusy_Provider
      */
     public function fetch(
         Horde_Controller_Response $response,
-        $params = array()
+        $params = []
     );
 
     /**
@@ -62,7 +63,7 @@ interface Horde_Kolab_FreeBusy_Provider
      */
     public function delete(
         Horde_Controller_Response $response,
-        $params = array()
+        $params = []
     );
 
     /**
@@ -75,6 +76,6 @@ interface Horde_Kolab_FreeBusy_Provider
      */
     public function regenerate(
         Horde_Controller_Response $response,
-        $params = array()
+        $params = []
     );
 }

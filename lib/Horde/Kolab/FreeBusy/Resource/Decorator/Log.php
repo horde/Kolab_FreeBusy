@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Logs the resource access.
  *
@@ -13,7 +14,7 @@
 /**
  * Logs the resource access.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -24,8 +25,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Resource_Decorator_Log
-implements Horde_Kolab_FreeBusy_Resource
+class Horde_Kolab_FreeBusy_Resource_Decorator_Log implements Horde_Kolab_FreeBusy_Resource
 {
     /**
      * The decorated resource.

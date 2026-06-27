@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The Kolab implementation of the free/busy system.
  *
@@ -15,7 +16,7 @@
  * Free/Busy application. It also provides the entry point into the the Horde
  * MVC system and allows to dispatch a request.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -119,7 +120,7 @@ class Horde_Kolab_FreeBusy
      *
      * </pre>
      */
-    public function __construct($type, $backend, $params = array())
+    public function __construct($type, $backend, $params = [])
     {
         if (!isset($params['injector'])) {
             $this->_injector = new Horde_Injector(
@@ -151,10 +152,13 @@ class Horde_Kolab_FreeBusy
     public function bindings()
     {
         $this->_injector->bindImplementation(
-            'Horde_Kolab_FreeBusy_Factory', $this->_factory
+            'Horde_Kolab_FreeBusy_Factory',
+            $this->_factory
         );
         $this->_injector->bindFactory(
-            'Horde_Routes_Mapper', $this->_factory, 'createMapper'
+            'Horde_Routes_Mapper',
+            $this->_factory,
+            'createMapper'
         );
         $this->_injector->bindFactory(
             'Horde_Kolab_FreeBusy_Controller_RequestConfiguration',
@@ -162,10 +166,14 @@ class Horde_Kolab_FreeBusy
             'createRequestConfiguration'
         );
         $this->_injector->bindFactory(
-            'Horde_Controller_Request', $this->_factory, 'createRequest'
+            'Horde_Controller_Request',
+            $this->_factory,
+            'createRequest'
         );
         $this->_injector->bindFactory(
-            'Horde_View_Base', $this->_factory, 'createView'
+            'Horde_View_Base',
+            $this->_factory,
+            'createView'
         );
         $this->_injector->bindFactory(
             'Horde_Controller_ResponseWriter',
@@ -173,19 +181,29 @@ class Horde_Kolab_FreeBusy
             'createResponseWriter'
         );
         $this->_injector->bindFactory(
-            'Horde_Log_Logger', $this->_factory, 'createLogger'
+            'Horde_Log_Logger',
+            $this->_factory,
+            'createLogger'
         );
         $this->_injector->bindFactory(
-            'Horde_Kolab_FreeBusy_User', $this->_factory, 'createUser'
+            'Horde_Kolab_FreeBusy_User',
+            $this->_factory,
+            'createUser'
         );
         $this->_injector->bindFactory(
-            'Horde_Kolab_FreeBusy_Owner', $this->_factory, 'createOwner'
+            'Horde_Kolab_FreeBusy_Owner',
+            $this->_factory,
+            'createOwner'
         );
         $this->_injector->bindFactory(
-            'Horde_Kolab_FreeBusy_Resource', $this->_factory, 'createResource'
+            'Horde_Kolab_FreeBusy_Resource',
+            $this->_factory,
+            'createResource'
         );
         $this->_injector->bindFactory(
-            'Horde_Kolab_FreeBusy_Provider', $this->_factory, 'createProvider'
+            'Horde_Kolab_FreeBusy_Provider',
+            $this->_factory,
+            'createProvider'
         );
     }
 
@@ -256,7 +274,7 @@ class Horde_Kolab_FreeBusy
                 'createResponseWriter'
             );
             $response = $this->_injector->createInstance('Horde_Controller_Response');
-            $response->setHeaders(array('Status' => '404 Not Found', 'HTTP/1.0' => '404 Not Found'));
+            $response->setHeaders(['Status' => '404 Not Found', 'HTTP/1.0' => '404 Not Found']);
             $response->setBody($e->getMessage());
             $this->get('Horde_Controller_ResponseWriter')->writeResponse(
                 $response

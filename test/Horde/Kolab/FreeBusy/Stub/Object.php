@@ -20,10 +20,10 @@ class Horde_Kolab_FreeBusy_Stub_Object
             return $this->_data['server'][$name];
         } else {
             switch ($name) {
-            case 'freebusy':
-                return 'https://localhost/export';
-            default:
-                return null;
+                case 'freebusy':
+                    return 'https://localhost/export';
+                default:
+                    return null;
             }
         }
     }

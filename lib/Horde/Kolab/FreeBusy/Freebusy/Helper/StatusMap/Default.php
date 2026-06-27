@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Default event status to free/busy status mapper.
  *
@@ -13,7 +14,7 @@
 /**
  * Default event status to free/busy status mapper.
  *
- * Copyright 2011 Kolab Systems AG
+ * Copyright 2011-2026 Kolab Systems AG
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -24,8 +25,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap_Default
-implements Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap
+class Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap_Default implements Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap
 {
     /**
      * Map the event status to a free/busy status.
@@ -37,12 +37,12 @@ implements Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap
     public function map($status)
     {
         switch ($status) {
-        case Horde_Kolab_FreeBusy_Object_Event::STATUS_FREE:
-        case Horde_Kolab_FreeBusy_Object_Event::STATUS_CANCELLED:
-            return Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap::STATUS_FREE;
-        default:
-            return Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap::STATUS_BUSY;
+            case Horde_Kolab_FreeBusy_Object_Event::STATUS_FREE:
+            case Horde_Kolab_FreeBusy_Object_Event::STATUS_CANCELLED:
+                return Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap::STATUS_FREE;
+            default:
+                return Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap::STATUS_BUSY;
         }
     }
-  
+
 }

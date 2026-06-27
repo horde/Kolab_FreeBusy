@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This class represents a Kolab resource owner.
  *
@@ -13,7 +14,7 @@
 /**
  * This class represents a Kolab resource owner.
  *
- * Copyright 2010-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2010-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -24,9 +25,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Owner_Kolab
-extends Horde_Kolab_FreeBusy_UserDb_User_Kolab
-implements Horde_Kolab_FreeBusy_Owner
+class Horde_Kolab_FreeBusy_Owner_Kolab extends Horde_Kolab_FreeBusy_UserDb_User_Kolab implements Horde_Kolab_FreeBusy_Owner
 {
     /**
      * The owner information.
@@ -73,7 +72,9 @@ implements Horde_Kolab_FreeBusy_Owner
      * </pre>
      */
     public function __construct(
-        $owner, Horde_Kolab_Server_Composite $db, $params = array()
+        $owner,
+        Horde_Kolab_Server_Composite $db,
+        $params = []
     ) {
         $this->_owner  = $owner;
         $this->_params = $params;
@@ -120,7 +121,7 @@ implements Horde_Kolab_FreeBusy_Owner
         } catch (Horde_Kolab_FreeBusy_Exception $e) {
             if (isset($this->_params['user'])) {
                 $domain = $this->_params['user']->getDomain();
-            } else if (isset($this->_params['domain'])) {
+            } elseif (isset($this->_params['domain'])) {
                 $domain = $this->_params['domain'];
             } else {
                 $domain = false;

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Test the base free/busy factory.
  *
@@ -14,7 +15,7 @@
 /**
  * Test the base free/busy factory.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -24,16 +25,16 @@
  * @subpackage UnitTests
  * @author     Gunnar Wrobel <wrobel@pardus.de>
  * @license    http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
-class Horde_Kolab_FreeBusy_Unit_Freebusy_Factory_BaseTest
-extends Horde_Kolab_FreeBusy_TestCase
+class Horde_Kolab_FreeBusy_Unit_Freebusy_Factory_BaseTest extends Horde_Kolab_FreeBusy_TestCase
 {
     public function testFreeBusyController()
     {
         $injector = $this->getInjector();
         $injector->setInstance(
             'Horde_Kolab_FreeBusy_Configuration',
-            array()
+            []
         );
         $injector->setInstance(
             'Horde_Kolab_FreeBusy_Controller_MatchDict',
@@ -51,7 +52,7 @@ extends Horde_Kolab_FreeBusy_TestCase
         $injector = $this->getInjector();
         $injector->setInstance(
             'Horde_Kolab_FreeBusy_Configuration',
-            array('request_config' => array('prefix' => 'DOES_NOT_EXIST_'))
+            ['request_config' => ['prefix' => 'DOES_NOT_EXIST_']]
         );
         $injector->setInstance(
             'Horde_Kolab_FreeBusy_Controller_MatchDict',

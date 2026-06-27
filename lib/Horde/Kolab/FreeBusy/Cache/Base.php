@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The Kolab implementation of the free/busy system.
  *
@@ -16,7 +17,7 @@
  * Free/Busy application. It also provides the entry point into the the Horde
  * MVC system and allows to dispatch a request.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -30,24 +31,13 @@
  */
 class Horde_Kolab_FreeBusy_Cache_Base
 {
+    public function getParts($callee) {}
 
-    public function getParts($callee)
-    {
-    }
+    public function calleeExpired($callee, $parts) {}
 
-    public function calleeExpired($callee, $parts)
-    {
-    }
+    public function getCallee($callee, $params = []) {}
 
-    public function getCallee($callee, $params = array())
-    {
-    }
+    public function setCallee($callee, $parts, $data, $params = []) {}
 
-    public function setCallee($callee, $parts, $data, $params = array())
-    {
-    }
-
-    public function getCalleePart($callee, $part, $params = array())
-    {
-    }
+    public function getCalleePart($callee, $part, $params = []) {}
 }

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Interface defining event status to free/busy status mappers.
  *
@@ -13,7 +14,7 @@
 /**
  * Interface defining event status to free/busy status mappers.
  *
- * Copyright 2011 Kolab Systems AG
+ * Copyright 2011-2026 Kolab Systems AG
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -27,10 +28,10 @@
 interface Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap
 {
     /** Free/busy status codes */
-    const STATUS_FREE             = 'FREE';
-    const STATUS_BUSY             = 'BUSY';
-    const STATUS_BUSY_UNAVAILABLE = 'BUSY-UNAVAILABLE';
-    const STATUS_BUSY_TENTATIVE   = 'BUSY-TENTATIVE';
+    public const STATUS_FREE             = 'FREE';
+    public const STATUS_BUSY             = 'BUSY';
+    public const STATUS_BUSY_UNAVAILABLE = 'BUSY-UNAVAILABLE';
+    public const STATUS_BUSY_TENTATIVE   = 'BUSY-TENTATIVE';
 
     /**
      * Map the event status to a free/busy status.

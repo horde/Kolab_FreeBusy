@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Test the OWA resource handler.
  *
@@ -14,7 +15,7 @@
 /**
  * Test the OWA resource handler.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -24,21 +25,23 @@
  * @subpackage UnitTests
  * @author     Gunnar Wrobel <wrobel@pardus.de>
  * @license    http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
-class Horde_Kolab_FreeBusy_Unit_Resource_Event_OwaTest
-extends Horde_Kolab_FreeBusy_TestCase
+class Horde_Kolab_FreeBusy_Unit_Resource_Event_OwaTest extends Horde_Kolab_FreeBusy_TestCase
 {
     public function testGetOwner()
     {
         $this->assertInstanceOf(
-            'Horde_Kolab_FreeBusy_Owner', $this->_getOwa()->getOwner()
+            'Horde_Kolab_FreeBusy_Owner',
+            $this->_getOwa()->getOwner()
         );
     }
 
     public function testGetName()
     {
         $this->assertEquals(
-            'mail@example.org@test', $this->_getOwa()->getName()
+            'mail@example.org@test',
+            $this->_getOwa()->getName()
         );
     }
 
@@ -49,12 +52,12 @@ extends Horde_Kolab_FreeBusy_TestCase
 
     public function testGetAcl()
     {
-        $this->assertEquals(array(), $this->_getOwa()->getAcl());
+        $this->assertEquals([], $this->_getOwa()->getAcl());
     }
 
     public function testGetAttributeAcl()
     {
-        $this->assertEquals(array(), $this->_getOwa()->getAttributeAcl());
+        $this->assertEquals([], $this->_getOwa()->getAttributeAcl());
     }
 
     /**
@@ -62,7 +65,7 @@ extends Horde_Kolab_FreeBusy_TestCase
      */
     public function testMissingUrl()
     {
-        $this->_getOwa(array(1));
+        $this->_getOwa([1]);
     }
 
     /**
@@ -71,10 +74,10 @@ extends Horde_Kolab_FreeBusy_TestCase
     public function testFetchException()
     {
         $this->_getOwa(
-            array(
+            [
                 'url' => 'test',
-                'client' => $this->_getClient(404)
-            )
+                'client' => $this->_getClient(404),
+            ]
         )->listEvents(
             new Horde_Date('2009-09-25T00:00:00-07:00'),
             new Horde_Date('2009-09-26T00:00:00-07:00')
@@ -87,10 +90,10 @@ extends Horde_Kolab_FreeBusy_TestCase
             2,
             count(
                 $this->_getOwa(
-                    array(
+                    [
                         'url' => 'test',
-                        'client' => $this->_getClient()
-                    )
+                        'client' => $this->_getClient(),
+                    ]
                 )->listEvents(
                     new Horde_Date('2009-09-25T00:00:00Z'),
                     new Horde_Date('2009-09-26T00:00:00Z')
@@ -104,22 +107,24 @@ extends Horde_Kolab_FreeBusy_TestCase
         $response = new Horde_Http_Response_Mock(
             '',
             fopen(
-                __DIR__ . '/../../../fixtures/owa_freebusy.xml', 'r'
+                __DIR__ . '/../../../fixtures/owa_freebusy.xml',
+                'r'
             )
         );
         $response->code = $code;
         $request = new Horde_Http_Request_Mock();
         $request->setResponse($response);
-        return new Horde_Http_Client(array('request' => $request));
+        return new Horde_Http_Client(['request' => $request]);
     }
 
-    private function _getOwa($params = array())
+    private function _getOwa($params = [])
     {
         if (empty($params)) {
-            $params = array('url' => 'test');
+            $params = ['url' => 'test'];
         }
         return new Horde_Kolab_FreeBusy_Resource_Event_Owa(
-            $this->getOwner(), $params
+            $this->getOwner(),
+            $params
         );
     }
 }

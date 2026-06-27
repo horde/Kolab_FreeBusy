@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Test the base factory.
  *
@@ -14,7 +15,7 @@
 /**
  * Test the base factory.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -24,9 +25,9 @@
  * @subpackage UnitTests
  * @author     Gunnar Wrobel <wrobel@pardus.de>
  * @license    http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
-class Horde_Kolab_FreeBusy_Unit_Factory_BaseTest
-extends Horde_Kolab_FreeBusy_TestCase
+class Horde_Kolab_FreeBusy_Unit_Factory_BaseTest extends Horde_Kolab_FreeBusy_TestCase
 {
     public function testCreateUser()
     {
@@ -54,11 +55,11 @@ extends Horde_Kolab_FreeBusy_TestCase
             'Horde_Kolab_FreeBusy_Provider_Remote_Redirect',
             $this->_getFactory(
                 'remote',
-                array(
-                    'provider' => array(
-                        'redirect' => true
-                    )
-                )
+                [
+                    'provider' => [
+                        'redirect' => true,
+                    ],
+                ]
             )->createProvider()
         );
     }
@@ -77,12 +78,11 @@ extends Horde_Kolab_FreeBusy_TestCase
             'Horde_Kolab_FreeBusy_Provider_Local',
             $this->_getFactory(
                 'remote',
-                array(
-                    'provider' => array(
-                        'server' => 'https://example.com/freebusy'
-                    )
-                )
-                
+                [
+                    'provider' => [
+                        'server' => 'https://example.com/freebusy',
+                    ],
+                ]
             )->createProvider()
         );
     }
@@ -95,20 +95,22 @@ extends Horde_Kolab_FreeBusy_TestCase
         );
     }
 
-    private function _getFactory($owner = 'new', $params = array())
+    private function _getFactory($owner = 'new', $params = [])
     {
         $injector = $this->getInjector();
         $injector->setInstance(
             'Horde_Controller_Request',
             new Horde_Controller_Request_Mock(
-                array('server' => array('PHP_AUTH_USER' => 'y'))
+                ['server' => ['PHP_AUTH_USER' => 'y']]
             )
         );
         $injector->setInstance(
-            'Horde_Kolab_FreeBusy_UserDb', $this->getDb()
+            'Horde_Kolab_FreeBusy_UserDb',
+            $this->getDb()
         );
         $injector->setInstance(
-            'Horde_Log_Logger', $this->getMockLogger()
+            'Horde_Log_Logger',
+            $this->getMockLogger()
         );
         $injector->bindFactory(
             'Horde_Kolab_FreeBusy_User',
@@ -123,7 +125,7 @@ extends Horde_Kolab_FreeBusy_TestCase
         $injector->setInstance('Horde_Kolab_FreeBusy_Configuration', $params);
         $injector->setInstance(
             'Horde_Kolab_FreeBusy_Controller_MatchDict',
-            $this->getStubDict(array('owner' => $owner))
+            $this->getStubDict(['owner' => $owner])
         );
         return $injector->getInstance('Horde_Kolab_FreeBusy_Freebusy_Factory_Base');
     }

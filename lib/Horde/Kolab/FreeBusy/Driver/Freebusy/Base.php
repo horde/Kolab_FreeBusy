@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The Kolab implementation of the free/busy system.
  *
@@ -16,7 +17,7 @@
  * Free/Busy application. It also provides the entry point into the the Horde
  * MVC system and allows to dispatch a request.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -30,7 +31,6 @@
  */
 class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Driver_Base
 {
-
     /**
      * Parameters for the driver.
      *
@@ -58,81 +58,81 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
      */
     /* public function trigger(array $params) */
     /* { */
-/*         $callee   = $this->getCallee(); */
-/*         $calendar = $this->getCalendar($callee); */
+    /*         $callee   = $this->getCallee(); */
+    /*         $calendar = $this->getCalendar($callee); */
 
-/*         $cache = $this->getCache(); */
+    /*         $cache = $this->getCache(); */
 
-/*         if (!$this->cacheRequested() || !$this->cacheValid($calendar, $callee)) { */
-/*             if (!$callee->isAuthenticated()) { */
-/*                 throw new Exception(); */
-/*             } */
-/*             $result = $calendar->fetch(); */
-/*             if ($result->isCacheable()) { */
-/*                 $cache->store($calendar, $result); */
-/*             } */
-/*             return $result; */
-/*         } */
-/*         return $cache->load($calendar); */
-/*     } */
-/*         $this->logger->debug(sprintf("Partial free/busy data of owner %s on server %s requested by user %s.", */
-/*                                      $this->callee, $this->freebusyserver, $this->user)); */
+    /*         if (!$this->cacheRequested() || !$this->cacheValid($calendar, $callee)) { */
+    /*             if (!$callee->isAuthenticated()) { */
+    /*                 throw new Exception(); */
+    /*             } */
+    /*             $result = $calendar->fetch(); */
+    /*             if ($result->isCacheable()) { */
+    /*                 $cache->store($calendar, $result); */
+    /*             } */
+    /*             return $result; */
+    /*         } */
+    /*         return $cache->load($calendar); */
+    /*     } */
+    /*         $this->logger->debug(sprintf("Partial free/busy data of owner %s on server %s requested by user %s.", */
+    /*                                      $this->callee, $this->freebusyserver, $this->user)); */
 
-/*         if (!empty($this->remote)) { */
-/*             /\* Try to fetch the data if it is stored on a remote server *\/ */
-/*             //@todo: How to determine which hook/processor to run?  */
-/*             return $this->triggerRemote($params); */
-/*             // if (is_a($result, 'PEAR_Error')) { */
-/*             //    $error = array('type' => FREEBUSY_ERROR_UNAUTHORIZED, 'error' => $result); */
-/*         } */
+    /*         if (!empty($this->remote)) { */
+    /*             /\* Try to fetch the data if it is stored on a remote server *\/ */
+    /*             //@todo: How to determine which hook/processor to run?  */
+    /*             return $this->triggerRemote($params); */
+    /*             // if (is_a($result, 'PEAR_Error')) { */
+    /*             //    $error = array('type' => FREEBUSY_ERROR_UNAUTHORIZED, 'error' => $result); */
+    /*         } */
 
-/*         if (!$req_cache) { */
-/*             /\* User wants to regenerate the cache *\/ */
+    /*         if (!$req_cache) { */
+    /*             /\* User wants to regenerate the cache *\/ */
 
-/*             /\* Here we really need an authenticated IMAP user *\/ */
-/*             $result = $access->authenticated(); */
-/*             if (is_a($result, 'PEAR_Error')) { */
-/*                 $error = array('type' => FREEBUSY_ERROR_UNAUTHORIZED, */
-/*                                'error' => $result); */
-/*                 $view = new Horde_Kolab_FreeBusy_View_error($error); */
-/*                 return $view; */
-/*             } */
+    /*             /\* Here we really need an authenticated IMAP user *\/ */
+    /*             $result = $access->authenticated(); */
+    /*             if (is_a($result, 'PEAR_Error')) { */
+    /*                 $error = array('type' => FREEBUSY_ERROR_UNAUTHORIZED, */
+    /*                                'error' => $result); */
+    /*                 $view = new Horde_Kolab_FreeBusy_View_error($error); */
+    /*                 return $view; */
+    /*             } */
 
-/*             if (empty($access->owner)) { */
-/*                 $message = sprintf(_("No such account %s!"), */
-/*                                    htmlentities($access->req_owner)); */
-/*                 $error = array('type' => FREEBUSY_ERROR_NOTFOUND, */
-/*                                'error' => PEAR::raiseError($message)); */
-/*                 $view = new Horde_Kolab_FreeBusy_View_error($error); */
-/*                 return $view; */
-/*             } */
+    /*             if (empty($access->owner)) { */
+    /*                 $message = sprintf(_("No such account %s!"), */
+    /*                                    htmlentities($access->req_owner)); */
+    /*                 $error = array('type' => FREEBUSY_ERROR_NOTFOUND, */
+    /*                                'error' => PEAR::raiseError($message)); */
+    /*                 $view = new Horde_Kolab_FreeBusy_View_error($error); */
+    /*                 return $view; */
+    /*             } */
 
-/*             /\* Update the cache *\/ */
-/*             $result = $this->_cache->store($access); */
-/*             if (is_a($result, 'PEAR_Error')) { */
-/*                 $error = array('type' => FREEBUSY_ERROR_NOTFOUND, */
-/*                                'error' => $result); */
-/*                 $view = new Horde_Kolab_FreeBusy_View_error($error); */
-/*                 return $view; */
-/*             } */
-/*         } */
+    /*             /\* Update the cache *\/ */
+    /*             $result = $this->_cache->store($access); */
+    /*             if (is_a($result, 'PEAR_Error')) { */
+    /*                 $error = array('type' => FREEBUSY_ERROR_NOTFOUND, */
+    /*                                'error' => $result); */
+    /*                 $view = new Horde_Kolab_FreeBusy_View_error($error); */
+    /*                 return $view; */
+    /*             } */
+    /*         } */
 
-/*         /\* Load the cache data *\/ */
-/*         $vfb = $this->_cache->loadPartial($access, $req_extended); */
-/*         if (is_a($vfb, 'PEAR_Error')) { */
-/*             $error = array('type' => FREEBUSY_ERROR_NOTFOUND, */
-/*                            'error' => $vfb); */
-/*             $view = new Horde_Kolab_FreeBusy_View_error($error); */
-/*             return $view; */
-/*         } */
+    /*         /\* Load the cache data *\/ */
+    /*         $vfb = $this->_cache->loadPartial($access, $req_extended); */
+    /*         if (is_a($vfb, 'PEAR_Error')) { */
+    /*             $error = array('type' => FREEBUSY_ERROR_NOTFOUND, */
+    /*                            'error' => $vfb); */
+    /*             $view = new Horde_Kolab_FreeBusy_View_error($error); */
+    /*             return $view; */
+    /*         } */
 
-/*         /\* Generate the renderer *\/ */
-/*         //$data = array('fb' => $vfb, 'name' => $access->owner . '.ifb'); */
-/*         //$view = new Horde_Kolab_FreeBusy_View_vfb($data); */
+    /*         /\* Generate the renderer *\/ */
+    /*         //$data = array('fb' => $vfb, 'name' => $access->owner . '.ifb'); */
+    /*         //$view = new Horde_Kolab_FreeBusy_View_vfb($data); */
 
-/*         /\* Finish up *\/ */
-/*         return $view; */
-/*     } */
+    /*         /\* Finish up *\/ */
+    /*         return $view; */
+    /*     } */
 
     /**
      * Fetch the free/busy data.
@@ -141,10 +141,14 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
      *
      * @return array The free/busy data.
      */
-    public function fetch($params = array())
+    public function fetch($params = [])
     {
-        $this->logger->debug(sprintf("Free/busy data of owner %s requested by user %s (remote: %s).",
-                                     $this->callee, $this->user, $this->remote));
+        $this->logger->debug(sprintf(
+            "Free/busy data of owner %s requested by user %s (remote: %s).",
+            $this->callee,
+            $this->user,
+            $this->remote
+        ));
 
         if (!empty($this->remote)) {
             /* Try to fetch the data if it is stored on a remote server */
@@ -165,8 +169,8 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
             }
         } else {
             $file_uid = str_replace("\0", '', str_replace(".", "^", $access->owner));
-            $files = array();
-            $this->findAll_readdir($file_uid, $conf['fb']['cache_dir'].'/'.$file_uid, $files);
+            $files = [];
+            $this->findAll_readdir($file_uid, $conf['fb']['cache_dir'] . '/' . $file_uid, $files);
         }
 
         $owner = $access->owner;
@@ -179,8 +183,11 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
         }
         $c_file = str_replace("\0", '', str_replace('.', '^', $user . '/' . $owner));
 
-        $c_vcal = new Horde_Kolab_FreeBusy_Cache_File_vcal($this->_cache_dir,
-                                $c_file, $extended);
+        $c_vcal = new Horde_Kolab_FreeBusy_Cache_File_vcal(
+            $this->_cache_dir,
+            $c_file,
+            $extended
+        );
 
         /* If the current vCal cache did not expire, we can deliver it */
         if (!$this->cache->expired($files)) {
@@ -194,7 +201,7 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
 
         // Create new vFreebusy.
         $vFb = Horde_Icalendar::newComponent('vfreebusy', $vCal);
-        $params = array();
+        $params = [];
 
         $cn = $access->owner_object->get(Horde_Kolab_Server_Object_Kolab_User::ATTRIBUTE_CN);
         if (!empty($cn) || is_a($cn, 'PEAR_Error')) {
@@ -215,7 +222,7 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
         }
         $vFb->setAttribute('URL', 'http://' . $host . $uri);
 
-        $mtimes = array();
+        $mtimes = [];
         foreach ($files as $file) {
             if ($extended && !empty($conf['fb']['use_acls'])) {
                 $extended_pvc = $this->_allowExtended($file, $access);
@@ -229,7 +236,7 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
                 continue;
             }
             $pvFb = &$pvCal->findComponent('vfreebusy');
-            if( !$pvFb ) {
+            if (!$pvFb) {
                 Horde::log(sprintf("Could not find free/busy info in file %s.)", $file), 'INFO');
                 continue;
             }
@@ -244,12 +251,14 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
             $vFb->merge($pvFb);
 
             /* Store last modification time */
-            $mtimes[$file] = array($c_pvcal->getFile(), $c_pvcal->getMtime());
+            $mtimes[$file] = [$c_pvcal->getFile(), $c_pvcal->getMtime()];
         }
 
         if (!empty($conf['fb']['remote_servers'])) {
-            $remote_vfb = $this->_fetchRemote($conf['fb']['remote_servers'],
-                                              $access);
+            $remote_vfb = $this->_fetchRemote(
+                $conf['fb']['remote_servers'],
+                $access
+            );
             if (is_a($remote_vfb, 'PEAR_Error')) {
                 Horde::log(sprintf("Ignoring remote free/busy files: %s)", $remote_vfb->getMessage()), 'INFO');
             } else {
@@ -257,12 +266,12 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
             }
         }
 
-        if (!(boolean)$vFb->getBusyPeriods()) {
+        if (!(bool) $vFb->getBusyPeriods()) {
             /* No busy periods in fb list. We have to add a
              * dummy one to be standards compliant
              */
             $vFb->setAttribute('COMMENT', 'This is a dummy vfreebusy that indicates an empty calendar');
-            $vFb->addBusyPeriod('BUSY', 0,0, null);
+            $vFb->addBusyPeriod('BUSY', 0, 0, null);
         }
 
         $vCal->addComponent($vFb);
@@ -284,10 +293,14 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
      *
      * @return NULL
      */
-    function &trigger($params = array())
+    public function &trigger($params = [])
     {
-        $this->logger->debug(sprintf("Partial free/busy data of owner %s on server %s requested by user %s.",
-                                     $this->callee, $this->freebusyserver, $this->user));
+        $this->logger->debug(sprintf(
+            "Partial free/busy data of owner %s on server %s requested by user %s.",
+            $this->callee,
+            $this->freebusyserver,
+            $this->user
+        ));
 
         if (!empty($this->remote)) {
             /* Try to fetch the data if it is stored on a remote server */
@@ -303,17 +316,19 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
             /* Here we really need an authenticated IMAP user */
             $result = $access->authenticated();
             if (is_a($result, 'PEAR_Error')) {
-                $error = array('type' => FREEBUSY_ERROR_UNAUTHORIZED,
-                               'error' => $result);
+                $error = ['type' => FREEBUSY_ERROR_UNAUTHORIZED,
+                    'error' => $result];
                 $view = new Horde_Kolab_FreeBusy_View_error($error);
                 return $view;
             }
 
             if (empty($access->owner)) {
-                $message = sprintf(Horde_Kolab_FreeBusy_Translation::t("No such account %s!"),
-                                   htmlentities($access->req_owner));
-                $error = array('type' => FREEBUSY_ERROR_NOTFOUND,
-                               'error' => PEAR::raiseError($message));
+                $message = sprintf(
+                    Horde_Kolab_FreeBusy_Translation::t("No such account %s!"),
+                    htmlentities($access->req_owner)
+                );
+                $error = ['type' => FREEBUSY_ERROR_NOTFOUND,
+                    'error' => PEAR::raiseError($message)];
                 $view = new Horde_Kolab_FreeBusy_View_error($error);
                 return $view;
             }
@@ -321,8 +336,8 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
             /* Update the cache */
             $result = $this->_cache->store($access);
             if (is_a($result, 'PEAR_Error')) {
-                $error = array('type' => FREEBUSY_ERROR_NOTFOUND,
-                               'error' => $result);
+                $error = ['type' => FREEBUSY_ERROR_NOTFOUND,
+                    'error' => $result];
                 $view = new Horde_Kolab_FreeBusy_View_error($error);
                 return $view;
             }
@@ -331,8 +346,8 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
         /* Load the cache data */
         $vfb = $this->_cache->loadPartial($access, $req_extended);
         if (is_a($vfb, 'PEAR_Error')) {
-            $error = array('type' => FREEBUSY_ERROR_NOTFOUND,
-                           'error' => $vfb);
+            $error = ['type' => FREEBUSY_ERROR_NOTFOUND,
+                'error' => $vfb];
             $view = new Horde_Kolab_FreeBusy_View_error($error);
             return $view;
         }
@@ -352,7 +367,7 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
      * @param boolean $trigger Have we been called for triggering?
      * @param boolean $extended Should the extended information been delivered?
      */
-    function fetchRemote($trigger = false, $extended = false)
+    public function fetchRemote($trigger = false, $extended = false)
     {
         global $conf;
 
@@ -368,10 +383,13 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
         }
 
         if ($trigger) {
-            $path = sprintf('/trigger/%s/%s.' . ($extended)?'pxfb':'pfb',
-                            urlencode($this->owner), urlencode($this->imap_folder));
+            $path = sprintf(
+                '/trigger/%s/%s.' . ($extended) ? 'pxfb' : 'pfb',
+                urlencode($this->owner),
+                urlencode($this->imap_folder)
+            );
         } else {
-            $path = sprintf('/%s.' . ($extended)?'xfb':'ifb', urlencode($this->owner));
+            $path = sprintf('/%s.' . ($extended) ? 'xfb' : 'ifb', urlencode($this->owner));
         }
 
         /* Check if we are on the right server and redirect if appropriate */
@@ -385,9 +403,11 @@ class Horde_Kolab_FreeBusy_Driver_Freebusy_Base extends Horde_Kolab_FreeBusy_Dri
                 $redirect = 'https://' . urlencode($this->user) . ':' . urlencode($GLOBALS['registry']->getAuthCredential('password'))
                     . '@' . $this->freebusyserver . $path;
                 if (!@readfile($redirect)) {
-                    $message = sprintf(Horde_Kolab_FreeBusy_Translation::t("Unable to read free/busy information from %s"),
-                                       'https://' . urlencode($this->user) . ':XXX'
-                                       . '@' . $this->freebusyserver . $_SERVER['REQUEST_URI']);
+                    $message = sprintf(
+                        Horde_Kolab_FreeBusy_Translation::t("Unable to read free/busy information from %s"),
+                        'https://' . urlencode($this->user) . ':XXX'
+                                       . '@' . $this->freebusyserver . $_SERVER['REQUEST_URI']
+                    );
                     return PEAR::raiseError($message);
                 }
             }

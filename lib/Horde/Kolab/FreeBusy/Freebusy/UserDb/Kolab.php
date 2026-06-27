@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This class represents the Kolab user database behind the free/busy system.
  *
@@ -13,7 +14,7 @@
 /**
  * This class represents the Kolab user database behind the free/busy system.
  *
- * Copyright 2010 Kolab Systems AG
+ * Copyright 2010-2026 Kolab Systems AG
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -24,8 +25,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Freebusy_UserDb_Kolab
-extends Horde_Kolab_FreeBusy_UserDb_Kolab
+class Horde_Kolab_FreeBusy_Freebusy_UserDb_Kolab extends Horde_Kolab_FreeBusy_UserDb_Kolab
 {
     /**
      * Fetch an owner representation from the user database.
@@ -35,10 +35,12 @@ extends Horde_Kolab_FreeBusy_UserDb_Kolab
      *
      * @return Horde_Kolab_FreeBusy_Owner The owner representation.
      */
-    public function getOwner($owner, $params = array())
+    public function getOwner($owner, $params = [])
     {
         return new Horde_Kolab_FreeBusy_Freebusy_Owner_Kolab(
-            $owner, $this->_db, $params
+            $owner,
+            $this->_db,
+            $params
         );
     }
 }

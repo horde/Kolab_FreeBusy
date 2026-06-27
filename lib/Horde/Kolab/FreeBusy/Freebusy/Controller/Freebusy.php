@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The Kolab implementation of the free/busy system.
  *
@@ -15,7 +16,7 @@
 /**
  * The core Controller handling the different request types.
  *
- * Copyright 2004-2010 Klarälvdalens Datakonsult AB
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -28,8 +29,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Freebusy_Controller_Freebusy
-extends Horde_Kolab_FreeBusy_Controller_Base
+class Horde_Kolab_FreeBusy_Freebusy_Controller_Freebusy extends Horde_Kolab_FreeBusy_Controller_Base
 {
     /**
      * Fetch the free/busy data for a user.
@@ -38,10 +38,12 @@ extends Horde_Kolab_FreeBusy_Controller_Base
      */
     public function fetch()
     {
-        $this->logger->debug(sprintf("Starting generation of free/busy data for user %s",
-                                     $this->params->callee));
+        $this->logger->debug(sprintf(
+            "Starting generation of free/busy data for user %s",
+            $this->params->callee
+        ));
 
-        $params = array('extended' => $this->params->type == 'xfb');
+        $params = ['extended' => $this->params->type == 'xfb'];
 
         // @todo: Reconsider this. We have been decoupled from the
         // global context here but reinjecting this value seems
@@ -70,24 +72,24 @@ extends Horde_Kolab_FreeBusy_Controller_Base
             'Horde_Kolab_FreeBusy_Export'
         );
     }
-/*         $this->logger->debug(sprintf("Starting generation of partial free/busy data for folder %s", */
-/*                                       $this->params->part)); */
+    /*         $this->logger->debug(sprintf("Starting generation of partial free/busy data for folder %s", */
+    /*                                       $this->params->part)); */
 
-/*         $params = array('extended' => $this->params->type == 'pxfb', */
-/*                         'cached' => $this->params->cache); */
+    /*         $params = array('extended' => $this->params->type == 'pxfb', */
+    /*                         'cached' => $this->params->cache); */
 
-/* 	// @todo: Reconsider this. We have been decoupled from the */
-/* 	// global context here but reinjecting this value seems */
-/* 	// extremely weird. Are there any other options? */
-/* 	$this->app->callee_part = $this->params->part; */
-/*         $this->data = $this->app->driver->trigger($this->params); */
+    /* 	// @todo: Reconsider this. We have been decoupled from the */
+    /* 	// global context here but reinjecting this value seems */
+    /* 	// extremely weird. Are there any other options? */
+    /* 	$this->app->callee_part = $this->params->part; */
+    /*         $this->data = $this->app->driver->trigger($this->params); */
 
-/*         $this->logger->debug("Delivering partial free/busy data."); */
+    /*         $this->logger->debug("Delivering partial free/busy data."); */
 
-/*         /\* Display the result to the user *\/ */
-/*         $this->render(); */
+    /*         /\* Display the result to the user *\/ */
+    /*         $this->render(); */
 
-/*         $this->logger->debug("Free/busy generation complete."); */
+    /*         $this->logger->debug("Free/busy generation complete."); */
 
 
     /**
@@ -95,7 +97,7 @@ extends Horde_Kolab_FreeBusy_Controller_Base
      *
      * @return NULL
      */
-    function &regenerate($reporter)
+    public function &regenerate($reporter)
     {
         $access = new Horde_Kolab_FreeBusy_Access();
         $result = $access->authenticated();
@@ -114,7 +116,7 @@ extends Horde_Kolab_FreeBusy_Controller_Base
 
         $this->_initCache();
 
-        $lines = array();
+        $lines = [];
 
         foreach ($calendars as $calendar) {
             /**
@@ -133,7 +135,7 @@ extends Horde_Kolab_FreeBusy_Controller_Base
                 unset($req_folder[0]);
                 $owner = $req_folder[1];
                 unset($req_folder[1]);
-            } else if ($req_folder[0] == 'INBOX') {
+            } elseif ($req_folder[0] == 'INBOX') {
                 $owner = $access->user;
                 unset($req_folder[0]);
             }
@@ -150,8 +152,10 @@ extends Horde_Kolab_FreeBusy_Controller_Base
 
             /* Hack for allowing manager access */
             if ($access->user == 'manager') {
-                $imapc = &Horde_Kolab_IMAP::singleton($GLOBALS['conf']['kolab']['imap']['server'],
-                                                      $GLOBALS['conf']['kolab']['imap']['port']);
+                $imapc = &Horde_Kolab_IMAP::singleton(
+                    $GLOBALS['conf']['kolab']['imap']['server'],
+                    $GLOBALS['conf']['kolab']['imap']['port']
+                );
                 $result = $imapc->connect($access->user, $GLOBALS['registry']->getAuthCredential('password'));
                 if (is_a($result, 'PEAR_Error')) {
                     $reporter->failure($calendar->name, $result->getMessage());
@@ -166,7 +170,7 @@ extends Horde_Kolab_FreeBusy_Controller_Base
                 if (isset($acl['manager'])) {
                     $oldacl = $acl['manager'];
                 }
-                $result = $imapc->setACL($calendar->name, 'manager', array('rights' => 'lrs'));
+                $result = $imapc->setACL($calendar->name, 'manager', ['rights' => 'lrs']);
                 if (is_a($result, 'PEAR_Error')) {
                     $reporter->failure($calendar->name, $result->getMessage());
                     continue;
@@ -182,7 +186,7 @@ extends Horde_Kolab_FreeBusy_Controller_Base
 
             /* Revert the acl  */
             if ($access->user == 'manager' && $oldacl) {
-                $result = $imapc->setACL($calendar->name, 'manager', array('rights' => $oldacl));
+                $result = $imapc->setACL($calendar->name, 'manager', ['rights' => $oldacl]);
                 if (is_a($result, 'PEAR_Error')) {
                     $reporter->failure($calendar->name, $result->getMessage());
                     continue;
@@ -200,7 +204,5 @@ extends Horde_Kolab_FreeBusy_Controller_Base
      *
      * @return NULL
      */
-    public function delete()
-    {
-    }
+    public function delete() {}
 }

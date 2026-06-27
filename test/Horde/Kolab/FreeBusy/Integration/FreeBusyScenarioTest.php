@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Checks for the Kolab Free/Busy system.
  *
@@ -14,7 +15,7 @@
 /**
  * Checks for the Kolab Free/Busy system.
  *
- * Copyright 2008-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2008-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -23,6 +24,7 @@
  * @package  Kolab_Server
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
 class Horde_Kolab_FreeBusy_Integration_FreeBusyScenarioTest extends PHPUnit_Framework_TestCase
 {
@@ -59,12 +61,12 @@ class Horde_Kolab_FreeBusy_Integration_FreeBusyScenarioTest extends PHPUnit_Fram
     public function fetching()
     {
         $now = time();
-        $event = array(
+        $event = [
             'uid' => 1,
             'summary' => 'hello',
             'start-date' => $now,
             'end-date' => $now + 120,
-        );
+        ];
 
         $this->given('a populated Kolab setup')
             ->when('logging in as a user with a password', 'wrobel', 'none')
@@ -88,12 +90,12 @@ class Horde_Kolab_FreeBusy_Integration_FreeBusyScenarioTest extends PHPUnit_Fram
     public function fetchingAsForeignUser()
     {
         $now = time();
-        $event = array(
+        $event = [
             'uid' => 1,
             'summary' => 'hello',
             'start-date' => $now,
             'end-date' => $now + 120,
-        );
+        ];
 
         $this->given('a populated Kolab setup')
             ->when('logging in as a user with a password', 'wrobel', 'none')
@@ -118,12 +120,12 @@ class Horde_Kolab_FreeBusy_Integration_FreeBusyScenarioTest extends PHPUnit_Fram
     public function fetchingAsForeignUserInSameGroup()
     {
         $now = time();
-        $event = array(
+        $event = [
             'uid' => 1,
             'summary' => 'hello',
             'start-date' => $now,
             'end-date' => $now + 120,
-        );
+        ];
 
         $this->given('a populated Kolab setup')
             ->when('logging in as a user with a password', 'wrobel', 'none')

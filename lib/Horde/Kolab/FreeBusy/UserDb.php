@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This interface represents the user database behind the free/busy system.
  *
@@ -13,7 +14,7 @@
 /**
  * This interface represents the user database behind the free/busy system.
  *
- * Copyright 2010 Kolab Systems AG
+ * Copyright 2010-2026 Kolab Systems AG
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -44,5 +45,5 @@ interface Horde_Kolab_FreeBusy_UserDb
      *
      * @return Horde_Kolab_FreeBusy_Owner The owner representation.
      */
-    public function getOwner($owner, $params = array());
+    public function getOwner($owner, $params = []);
 }

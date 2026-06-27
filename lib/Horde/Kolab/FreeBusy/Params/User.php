@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This class provides the credentials for the user currently accessing
  * the export system.
@@ -15,7 +16,7 @@
  * This class provides the credentials for the user currently accessing
  * the export system.
  *
- * Copyright 2007-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2007-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -67,7 +68,7 @@ class Horde_Kolab_FreeBusy_Params_User
      */
     public function getCredentials()
     {
-        return array($this->_user, $this->_pass);
+        return [$this->_user, $this->_pass];
     }
 
     /**
@@ -88,18 +89,18 @@ class Horde_Kolab_FreeBusy_Params_User
     private function _extractUserAndPassword()
     {
         $vars = $this->_request->getServerVars();
-        $this->_user = isset($vars['PHP_AUTH_USER']) ? $vars['PHP_AUTH_USER'] : null;
-        $this->_pass = isset($vars['PHP_AUTH_PW']) ? $vars['PHP_AUTH_PW'] : null;
+        $this->_user = $vars['PHP_AUTH_USER'] ?? null;
+        $this->_pass = $vars['PHP_AUTH_PW'] ?? null;
 
         // This part allows you to use the PHP scripts with CGI rather than as
         // an apache module. This will of course slow down things but on the
-        // other hand it allows you to reduce the memory footprint of the 
-        // apache server. The default is to use PHP as a module and the CGI 
+        // other hand it allows you to reduce the memory footprint of the
+        // apache server. The default is to use PHP as a module and the CGI
         // version requires specific Apache configuration.
         //
         // http://www.besthostratings.com/articles/http-auth-php-cgi.html
         //
-        // The line you need to add to your configuration of the /freebusy 
+        // The line you need to add to your configuration of the /freebusy
         // location of your server looks like this:
         //
         //    RewriteRule .* - [E=REMOTE_USER:%{HTTP:Authorization}]
@@ -119,11 +120,11 @@ class Horde_Kolab_FreeBusy_Params_User
         //    RewriteRule ^(.+)\.pxfb         pfb.php?folder=$1&cache=1&extended=1  [L]
         //  </IfModule>
         if (empty($this->_user)) {
-            $remote_user = isset($vars['REDIRECT_REDIRECT_REMOTE_USER']) ? $vars['REDIRECT_REDIRECT_REMOTE_USER'] : null;
+            $remote_user = $vars['REDIRECT_REDIRECT_REMOTE_USER'] ?? null;
             if (!empty($remote_user)) {
                 $a = base64_decode(substr($remote_user, 6));
                 if (strlen($a) > 0 && strpos($a, ':') !== false) {
-                    list($this->_user, $this->_pass) = explode(':', $a, 2);
+                    [$this->_user, $this->_pass] = explode(':', $a, 2);
                 }
             } else {
                 $this->_user = '';

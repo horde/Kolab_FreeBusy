@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This provider fetches the data from a remote server by passing it through.
  *
@@ -13,7 +14,7 @@
 /**
  * This provider fetches the data from a remote server by passing it through.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If
  * you did not receive this file, see
@@ -24,8 +25,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Provider_Remote_PassThrough
-extends Horde_Kolab_FreeBusy_Provider_Remote
+class Horde_Kolab_FreeBusy_Provider_Remote_PassThrough extends Horde_Kolab_FreeBusy_Provider_Remote
 {
     /**
      * HTTP client
@@ -61,8 +61,7 @@ extends Horde_Kolab_FreeBusy_Provider_Remote
         Horde_Controller_Request $request,
         Horde_Kolab_FreeBusy_User $user,
         Horde_Http_Client $client
-    )
-    {
+    ) {
         $this->_user   = $user;
         $this->_client = $client;
         parent::__construct($owner, $request);
@@ -77,9 +76,9 @@ extends Horde_Kolab_FreeBusy_Provider_Remote
      * @return NULL
      */
     public function trigger(
-        Horde_Controller_Response $response, $params = array()
-    )
-    {
+        Horde_Controller_Response $response,
+        $params = []
+    ) {
         $this->_passThrough($response);
     }
 
@@ -93,9 +92,8 @@ extends Horde_Kolab_FreeBusy_Provider_Remote
      */
     public function fetch(
         Horde_Controller_Response $response,
-        $params = array()
-    )
-    {
+        $params = []
+    ) {
         $this->_passThrough($response);
     }
 
@@ -115,7 +113,8 @@ extends Horde_Kolab_FreeBusy_Provider_Remote
         $origin = $this->_client->get($url);
         if ($origin->code !== 200) {
             $url = $this->getUrlWithCredentials(
-                $this->_user, 'XXX'
+                $this->_user,
+                'XXX'
             );
             throw new Horde_Kolab_FreeBusy_Exception_Unauthorized(
                 sprintf('Unable to read free/busy information from %s', $url)
@@ -135,9 +134,8 @@ extends Horde_Kolab_FreeBusy_Provider_Remote
      */
     public function delete(
         Horde_Controller_Response $response,
-        $params = array()
-    )
-    {
+        $params = []
+    ) {
         throw new Horde_Kolab_FreeBusy_Exception(
             'Action "regenerate" not supported for remote servers!'
         );
@@ -153,9 +151,8 @@ extends Horde_Kolab_FreeBusy_Provider_Remote
      */
     public function regenerate(
         Horde_Controller_Response $response,
-        $params = array()
-    )
-    {
+        $params = []
+    ) {
         throw new Horde_Kolab_FreeBusy_Exception(
             'Action "regenerate" not supported for remote servers!'
         );

@@ -1,8 +1,9 @@
 <?php
+
 /**
  * Test the entry point into the export system.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -12,9 +13,9 @@
  * @subpackage UnitTests
  * @author     Gunnar Wrobel <wrobel@pardus.de>
  * @license    http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
-class Horde_Kolab_FreeBusy_Unit_FreeBusyTest
-extends Horde_Kolab_FreeBusy_TestCase
+class Horde_Kolab_FreeBusy_Unit_FreeBusyTest extends Horde_Kolab_FreeBusy_TestCase
 {
     public function testExportType()
     {
@@ -39,11 +40,11 @@ extends Horde_Kolab_FreeBusy_TestCase
         $e = new Horde_Kolab_FreeBusy(
             'Freebusy',
             'Kolab',
-            array(
-                'writer' => array(
-                    'class' => 'Horde_Controller_ResponseWriter_WebDebug'
-                )
-            )
+            [
+                'writer' => [
+                    'class' => 'Horde_Controller_ResponseWriter_WebDebug',
+                ],
+            ]
         );
         ob_start();
         $e->dispatch();
@@ -59,11 +60,11 @@ extends Horde_Kolab_FreeBusy_TestCase
         $e = new Horde_Kolab_FreeBusy(
             'DOESNOTEXISTS',
             'DOESNOTEXIST',
-            array(
-                'writer' => array(
-                    'class' => 'Horde_Controller_ResponseWriter_WebDebug'
-                )
-            )
+            [
+                'writer' => [
+                    'class' => 'Horde_Controller_ResponseWriter_WebDebug',
+                ],
+            ]
         );
         ob_start();
         $e->dispatch();

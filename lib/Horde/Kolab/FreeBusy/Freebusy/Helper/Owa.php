@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Parser for the Outlook web access XML format.
  *
@@ -14,8 +15,8 @@
 /**
  * Parser for the Outlook web access XML format.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
- * Copyright 2011 Kolab Systems AG
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Kolab Systems AG
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -30,10 +31,10 @@
 class Horde_Kolab_FreeBusy_Freebusy_Helper_Owa
 {
     /** OWA status codes */
-    const FREE        = 0;
-    const TENTATIVE   = 1;
-    const BUSY        = 2;
-    const OUTOFOFFICE = 3;
+    public const FREE        = 0;
+    public const TENTATIVE   = 1;
+    public const BUSY        = 2;
+    public const OUTOFOFFICE = 3;
 
     /**
      * The XML document this driver works with.
@@ -95,7 +96,7 @@ class Horde_Kolab_FreeBusy_Freebusy_Helper_Owa
             throw new Horde_Kolab_FreeBusy_Exception('Invalid OWA input!');
         }
 
-        $items = array();
+        $items = [];
 
         $nodes = $children->item(0)->childNodes;
         for ($i = 0; $i < $nodes->length; $i++) {
@@ -104,41 +105,41 @@ class Horde_Kolab_FreeBusy_Freebusy_Helper_Owa
                 continue;
             }
             $values = $node->childNodes;
-            $item = array();
+            $item = [];
             for ($j = 0; $j < $values->length; $j++) {
                 $item[$values->item($j)->tagName] = $values->item($j)->textContent;
             }
             $items[] = $item;
         }
 
-        $object = array();
+        $object = [];
         $object['start-date'] = $start;
         $object['end-date'] = $end;
-        
-        foreach($items as $n => $item) {
-            if(!empty($item['a:fbdata']) && !empty($item['a:email'])) {
+
+        foreach ($items as $n => $item) {
+            if (!empty($item['a:fbdata']) && !empty($item['a:email'])) {
                 $fbdata = $item['a:fbdata'] . self::FREE;
                 $prev = '0';
                 $count = 0;
                 $start_date = $start;
-                $fbparsed = array();
-                for($i = 0; $i < strlen($fbdata) ; $i++) {
-                    if($fbdata[$i] === $prev) {
+                $fbparsed = [];
+                for ($i = 0; $i < strlen($fbdata) ; $i++) {
+                    if ($fbdata[$i] === $prev) {
                         $count++;
                         continue;
                     } else {
-                        if($count) {
+                        if ($count) {
                             $end_date = $start_date->add(
                                 $count * $interval * 60
                             );
-                            if($prev != self::FREE) {
-                                $fbparsed[] = array(
+                            if ($prev != self::FREE) {
+                                $fbparsed[] = [
                                     'start-date' => $start_date,
                                     'end-date' => $end_date,
                                     'show-time-as' => $this->_stateAsString(
                                         $prev
-                                    )
-                                );
+                                    ),
+                                ];
                             }
                             $start_date = $end_date;
                         }
@@ -149,10 +150,10 @@ class Horde_Kolab_FreeBusy_Freebusy_Helper_Owa
                 $object[$item['a:email']] = $fbparsed;
             }
         }
-        
+
         return $object;
     }
-    
+
     /**
      * Return state value, based on state code
      *
@@ -162,18 +163,18 @@ class Horde_Kolab_FreeBusy_Freebusy_Helper_Owa
      */
     private function _stateAsString($code)
     {
-        switch($code) {
-        case self::FREE:
-            return 'free';
-        case self::TENTATIVE:
-            return 'tentative';
-        case self::BUSY:
-            return 'busy';
-        case self::OUTOFOFFICE:
-            return 'outofoffice';
-        default:
-            return 'unknown';
+        switch ($code) {
+            case self::FREE:
+                return 'free';
+            case self::TENTATIVE:
+                return 'tentative';
+            case self::BUSY:
+                return 'busy';
+            case self::OUTOFOFFICE:
+                return 'outofoffice';
+            default:
+                return 'unknown';
         }
     }
-  
+
 }

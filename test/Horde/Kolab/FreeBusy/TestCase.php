@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Base for testing the Kolab free/busy package.
  *
@@ -13,7 +14,7 @@
 /**
  * Base for testing the Kolab free/busy package.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -22,6 +23,7 @@
  * @package  Kolab_Session
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
 class Horde_Kolab_FreeBusy_TestCase extends PHPUnit_Framework_TestCase
 {
@@ -65,7 +67,7 @@ class Horde_Kolab_FreeBusy_TestCase extends PHPUnit_Framework_TestCase
         $user = $this->_getKolabDbUser();
         $user->expects($this->any())
             ->method('getGroupAddresses')
-            ->will($this->returnValue(array('group@example.org')));
+            ->will($this->returnValue(['group@example.org']));
         $composite->objects->expects($this->once())
             ->method('fetch')
             ->will($this->returnValue($user));
@@ -91,14 +93,24 @@ class Horde_Kolab_FreeBusy_TestCase extends PHPUnit_Framework_TestCase
     private function _getDbUser()
     {
         return $this->getMock(
-            'Horde_Kolab_Server_Object_Hash', array(), array(), '', false, false
+            'Horde_Kolab_Server_Object_Hash',
+            [],
+            [],
+            '',
+            false,
+            false
         );
     }
 
     private function _getKolabDbUser()
     {
         return $this->getMock(
-            'Horde_Kolab_Server_Object_Kolab_User', array(), array(), '', false, false
+            'Horde_Kolab_Server_Object_Kolab_User',
+            [],
+            [],
+            '',
+            false,
+            false
         );
     }
 
@@ -113,7 +125,7 @@ class Horde_Kolab_FreeBusy_TestCase extends PHPUnit_Framework_TestCase
         );
     }
 
-    protected function getOwner($params = array())
+    protected function getOwner($params = [])
     {
         return $this->getDb()->getOwner('mail@example.org', $params);
     }
@@ -131,7 +143,7 @@ class Horde_Kolab_FreeBusy_TestCase extends PHPUnit_Framework_TestCase
 
     protected function assertLogContains($message)
     {
-        $messages = array();
+        $messages = [];
         $found = false;
         foreach ($this->logHandler->events as $event) {
             if (strstr($event['message'], $message) !== false) {
@@ -146,71 +158,73 @@ class Horde_Kolab_FreeBusy_TestCase extends PHPUnit_Framework_TestCase
     protected function getTestMatchDict($type = 'fetch')
     {
         switch ($type) {
-        case 'empty':
-            $route = 'trigger/*(folder).pfb';
-            $match = array(
-                'controller'   => 'freebusy',
-                'action'       => 'trigger'
-            );
-            $path = '/trigger/.pfb';
-            break;
-        case 'invalid':
-            $route = 'trigger/*(folder).pfb';
-            $match = array(
-                'controller'   => 'freebusy',
-                'action'       => 'trigger'
-            );
-            $path = '/trigger/INVALID.pfb';
-            break;
-        case 'trigger':
-            $route = 'trigger/*(folder).pfb';
-            $match = array(
-                'controller'   => 'freebusy',
-                'action'       => 'trigger'
-            );
-            $path = '/trigger/owner@example.org/Kalender.pfb';
-            break;
-        case 'fetch':
-        default:
-            $route = ':(owner).:(type)';
-            $match = array(
-                'controller'   => 'freebusy',
-                'action'       => 'fetch',
-                'requirements' => array(
-                    'type'   => '(i|x|v)fb',
-                    'owner' => '[^/]+'),
-            );
-            $path = '/owner@example.org.xfb';
-            break;
+            case 'empty':
+                $route = 'trigger/*(folder).pfb';
+                $match = [
+                    'controller'   => 'freebusy',
+                    'action'       => 'trigger',
+                ];
+                $path = '/trigger/.pfb';
+                break;
+            case 'invalid':
+                $route = 'trigger/*(folder).pfb';
+                $match = [
+                    'controller'   => 'freebusy',
+                    'action'       => 'trigger',
+                ];
+                $path = '/trigger/INVALID.pfb';
+                break;
+            case 'trigger':
+                $route = 'trigger/*(folder).pfb';
+                $match = [
+                    'controller'   => 'freebusy',
+                    'action'       => 'trigger',
+                ];
+                $path = '/trigger/owner@example.org/Kalender.pfb';
+                break;
+            case 'fetch':
+            default:
+                $route = ':(owner).:(type)';
+                $match = [
+                    'controller'   => 'freebusy',
+                    'action'       => 'fetch',
+                    'requirements' => [
+                        'type'   => '(i|x|v)fb',
+                        'owner' => '[^/]+'],
+                ];
+                $path = '/owner@example.org.xfb';
+                break;
         }
         $mapper = new Horde_Routes_Mapper();
         $mapper->connect($route, $match);
         $request = new Horde_Controller_Request_Mock();
         $request->setPath($path);
         return new Horde_Kolab_FreeBusy_Controller_MatchDict(
-            $mapper, $request
+            $mapper,
+            $request
         );
     }
 
     public function dispatch(
-        $url, $params = array(), $inject = array()
-    )
-    {
+        $url,
+        $params = [],
+        $inject = []
+    ) {
         $params = array_merge(
-            array(
+            [
                 'script' => '/freebusy/freebusy.php',
-                'request' => array(
+                'request' => [
                     'class' => 'Horde_Controller_Request_Mock',
-                    'params' => array(
-                        'server' => array(
-                            'REQUEST_URI' => $url
-                        )
-                    )
-                ),
-                'logger' => array(
-                    'Horde_Log_Handler_Null' => array(),
-                )
-            ),
+                    'params' => [
+                        'server' => [
+                            'REQUEST_URI' => $url,
+                        ],
+                    ],
+                ],
+                'logger' => [
+                    'Horde_Log_Handler_Null' => [],
+                ],
+            ],
             $params
         );
         $injector = $this->getInjector();
@@ -241,7 +255,7 @@ class Horde_Kolab_FreeBusy_TestCase extends PHPUnit_Framework_TestCase
         $response->code = $code;
         $request = new Horde_Http_Request_Mock();
         $request->setResponse($response);
-        return new Horde_Http_Client(array('request' => $request));
+        return new Horde_Http_Client(['request' => $request]);
     }
 
 }

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Caching for the Kolab free/busy data.
  *
@@ -13,7 +14,7 @@ require_once 'Horde/Icalendar/Vfreebusy.php';
  * The Horde_Kolab_FreeBusy_Cache:: class provides functionality to store
  * prepared free/busy data for quick retrieval.
  *
- * Copyright 2004-2008 Klarälvdalens Datakonsult AB
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -22,21 +23,21 @@ require_once 'Horde/Icalendar/Vfreebusy.php';
  * @author  Steffen Hansen <steffen@klaralvdalens-datakonsult.se>
  * @package Kolab_FreeBusy
  */
-class Horde_Kolab_FreeBusy_Cache {
-
+class Horde_Kolab_FreeBusy_Cache
+{
     /**
      * The directory that should be used for caching.
      *
      * @var string
      */
-    var $_cache_dir;
+    public $_cache_dir;
 
     /**
      * Constructor.
      *
      * @param string  $cache_dir  The cache directory we should use.
      */
-    function Horde_Kolab_FreeBusy_Cache($cache_dir)
+    public function Horde_Kolab_FreeBusy_Cache($cache_dir)
     {
         $this->_cache_dir = $cache_dir;
     }
@@ -50,7 +51,7 @@ class Horde_Kolab_FreeBusy_Cache {
      *
      * @return boolean|PEAR_Error True if successful.
      */
-    function store($access)
+    public function store($access)
     {
         global $conf;
 
@@ -88,11 +89,14 @@ class Horde_Kolab_FreeBusy_Cache {
             }
         }
 
-        $vCal = $fb->generate(null, null,
-                              !empty($fbpast)?$fbpast:0,
-                              !empty($fbfuture)?$fbfuture:60,
-                              $access->owner,
-                              $access->owner_object->get(Horde_Kolab_Server_Object_Kolab_User::ATTRIBUTE_CN));
+        $vCal = $fb->generate(
+            null,
+            null,
+            !empty($fbpast) ? $fbpast : 0,
+            !empty($fbfuture) ? $fbfuture : 60,
+            $access->owner,
+            $access->owner_object->get(Horde_Kolab_Server_Object_Kolab_User::ATTRIBUTE_CN)
+        );
         if (is_a($vCal, 'PEAR_Error')) {
             $vCal;
         }
@@ -116,14 +120,14 @@ class Horde_Kolab_FreeBusy_Cache {
             }
 
             if (!empty($conf['fb']['use_acls'])) {
-            $result = $c_acl->purge();
-            if (is_a($result, 'PEAR_Error')) {
-                return $result;
-            }
-            $result = $c_xacl->purge();
-            if (is_a($result, 'PEAR_Error')) {
-                return $result;
-            }
+                $result = $c_acl->purge();
+                if (is_a($result, 'PEAR_Error')) {
+                    return $result;
+                }
+                $result = $c_xacl->purge();
+                if (is_a($result, 'PEAR_Error')) {
+                    return $result;
+                }
             }
         } else {
             $result = $c_pvcal->storePVcal($vCal);
@@ -194,15 +198,17 @@ class Horde_Kolab_FreeBusy_Cache {
      * @return Horde_Icalendar|PEAR_Error The free/busy data of a
      *                                    single calendar.
      */
-    function &loadPartial(&$access, $extended)
+    public function &loadPartial(&$access, $extended)
     {
         global $conf;
 
         $file = $this->_getFilename($access->folder, $access->owner);
 
         if (!empty($conf['fb']['use_acls'])) {
-            $aclcache = &Horde_Kolab_FreeBusy_Cache_DB_acl::singleton('acl',
-                                                                      $this->_cache_dir);
+            $aclcache = &Horde_Kolab_FreeBusy_Cache_DB_acl::singleton(
+                'acl',
+                $this->_cache_dir
+            );
             if ($extended) {
                 $extended = $this->_allowExtended($file, $access);
             }
@@ -226,7 +232,7 @@ class Horde_Kolab_FreeBusy_Cache {
      *
      * @return boolean|PEAR_Error True if extended access is allowed.
      */
-    function _allowExtended($file, &$access)
+    public function _allowExtended($file, &$access)
     {
         if (!isset($access->user_object)) {
             Horde::log(sprintf("Extended attributes on folder %s disallowed for unknown user.", $access->folder, $access->user), 'DEBUG');
@@ -262,7 +268,7 @@ class Horde_Kolab_FreeBusy_Cache {
      *
      * @return string Name of the correspoding cache file.
      */
-    function _getFilename($folder, $owner)
+    public function _getFilename($folder, $owner)
     {
         if (ereg('(.*)@(.*)', $owner, $regs)) {
             $owner = $regs[2] . '/' . $regs[1];
@@ -281,7 +287,7 @@ class Horde_Kolab_FreeBusy_Cache {
      *
      * @return Horde_Icalender The remote free/busy information.
      */
-    function &_fetchRemote($servers, $access)
+    public function &_fetchRemote($servers, $access)
     {
         $vFb = null;
 
@@ -291,9 +297,11 @@ class Horde_Kolab_FreeBusy_Cache {
             . '@' . $server . $_SERVER['REQUEST_URI'];
             $remote = @file_get_contents($url);
             if (!$remote) {
-                $message = sprintf("Unable to read free/busy information from %s",
-                                   'https://' . urlencode($access->user) . ':XXX'
-                                   . '@' . $server . $_SERVER['REQUEST_URI']);
+                $message = sprintf(
+                    "Unable to read free/busy information from %s",
+                    'https://' . urlencode($access->user) . ':XXX'
+                                   . '@' . $server . $_SERVER['REQUEST_URI']
+                );
                 Horde::log($message, 'INFO');
             }
 
@@ -301,26 +309,32 @@ class Horde_Kolab_FreeBusy_Cache {
             $result = $rvCal->parsevCalendar($remote);
 
             if (is_a($result, 'PEAR_Error')) {
-                $message = sprintf("Unable to parse free/busy information from %s: %s",
-                                   'https://' . urlencode($access->user) . ':XXX'
+                $message = sprintf(
+                    "Unable to parse free/busy information from %s: %s",
+                    'https://' . urlencode($access->user) . ':XXX'
                                    . '@' . $server . $_SERVER['REQUEST_URI'],
-                                   $result->getMessage());
+                    $result->getMessage()
+                );
                 Horde::log($message, 'INFO');
             }
 
             $rvFb = &$rvCal->findComponent('vfreebusy');
             if (!$pvFb) {
-                $message = sprintf("Unable to find free/busy information in data from %s.",
-                                   'https://' . urlencode($access->user) . ':XXX'
-                                   . '@' . $server . $_SERVER['REQUEST_URI']);
+                $message = sprintf(
+                    "Unable to find free/busy information in data from %s.",
+                    'https://' . urlencode($access->user) . ':XXX'
+                                   . '@' . $server . $_SERVER['REQUEST_URI']
+                );
                 Horde::log($message, 'INFO');
             }
             if ($ets = $rvFb->getAttributeDefault('DTEND', false) !== false) {
                 // PENDING(steffen): Make value configurable
                 if ($ets < time()) {
-                    $message = sprintf("free/busy information from %s is too old.",
-                                       'https://' . urlencode($access->user) . ':XXX'
-                                       . '@' . $server . $_SERVER['REQUEST_URI']);
+                    $message = sprintf(
+                        "free/busy information from %s is too old.",
+                        'https://' . urlencode($access->user) . ':XXX'
+                                       . '@' . $server . $_SERVER['REQUEST_URI']
+                    );
                     Horde::log($message, 'INFO');
                 }
             }
@@ -333,18 +347,21 @@ class Horde_Kolab_FreeBusy_Cache {
         return $vFb;
     }
 
-    function findAll_readdir($uid, $dirname, &$lst) {
+    public function findAll_readdir($uid, $dirname, &$lst)
+    {
         if ($dir = @opendir($dirname)) {
             while (($file = readdir($dir)) !== false) {
-                if ($file == "." || $file == "..")
+                if ($file == "." || $file == "..") {
                     continue;
+                }
 
-                $full_path = $dirname."/".$file;
+                $full_path = $dirname . "/" . $file;
 
-                if (is_file($full_path) && preg_match("/(.*)\.x?pvc$/", $file, $matches))
-                    $lst[] = $uid."/".$matches[1];
-                else if(is_dir($full_path))
-                    $this->findAll_readdir($uid."/".$file, $full_path, $lst);
+                if (is_file($full_path) && preg_match("/(.*)\.x?pvc$/", $file, $matches)) {
+                    $lst[] = $uid . "/" . $matches[1];
+                } elseif (is_dir($full_path)) {
+                    $this->findAll_readdir($uid . "/" . $file, $full_path, $lst);
+                }
             }
             closedir($dir);
         }
@@ -354,7 +371,7 @@ class Horde_Kolab_FreeBusy_Cache {
 /**
  * A berkeley db based cache for free/busy data.
  *
- * Copyright 2004-2008 Klarälvdalens Datakonsult AB
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -363,42 +380,43 @@ class Horde_Kolab_FreeBusy_Cache {
  * @author  Steffen Hansen <steffen@klaralvdalens-datakonsult.se>
  * @package Kolab_FreeBusy
  */
-class Horde_Kolab_FreeBusy_Cache_DB {
-
+class Horde_Kolab_FreeBusy_Cache_DB
+{
     /**
      * The directory that should be used for caching.
      *
      * @var string
      */
-    var $_cache_dir;
+    public $_cache_dir;
 
     /**
      * The resource handle into the database.
      *
      * @var resource
      */
-    var $_db = false;
+    public $_db = false;
 
     /**
      * The format of the database.
      *
      * @var string
      */
-    var $_dbformat;
+    public $_dbformat;
 
     /**
      * The type of this cache.
      *
      * @var string
      */
-    var $_type = '';
+    public $_type = '';
 
     /**
      * The directory that should be used for caching.
      *
      * @var string
      */
-    function Horde_Kolab_FreeBusy_Cache_DB($cache_dir) {
+    public function Horde_Kolab_FreeBusy_Cache_DB($cache_dir)
+    {
         global $conf;
 
         $this->_cache_dir = $cache_dir;
@@ -425,7 +443,7 @@ class Horde_Kolab_FreeBusy_Cache_DB {
      *
      * @return boolean|PEAR_Error True if successful.
      */
-    function _open()
+    public function _open()
     {
         if ($this->_db !== false) {
             return true;
@@ -442,7 +460,7 @@ class Horde_Kolab_FreeBusy_Cache_DB {
     /**
      * Close the database.
      */
-    function _close()
+    public function _close()
     {
         if ($this->_db !== false) {
             dba_close($this->_db);
@@ -458,7 +476,7 @@ class Horde_Kolab_FreeBusy_Cache_DB {
      *
      * @return boolean|PEAR_Error True if successful.
      */
-    function _remove($filename, $uid)
+    public function _remove($filename, $uid)
     {
         $result = $this->_open();
         if (is_a($result, 'PEAR_Error')) {
@@ -468,7 +486,7 @@ class Horde_Kolab_FreeBusy_Cache_DB {
         if (dba_exists($uid, $this->_db)) {
             $lst = dba_fetch($uid, $this->_db);
             $lst = explode(',', $lst);
-            $lst = array_diff($lst, array($filename));
+            $lst = array_diff($lst, [$filename]);
             $result = dba_replace($uid, join(',', $lst), $this->_db);
             if ($result === false) {
                 $result = PEAR::raiseError(sprintf("Unable to set db value for uid %s", $uid));
@@ -487,7 +505,7 @@ class Horde_Kolab_FreeBusy_Cache_DB {
      *
      * @return boolean|PEAR_Error True if successful.
      */
-    function _add($filename, $uid)
+    public function _add($filename, $uid)
     {
         if (empty($filename)) {
             return true;
@@ -525,7 +543,7 @@ class Horde_Kolab_FreeBusy_Cache_DB {
      *
      * @return boolean|PEAR_Error True if the cache file is relevant.
      */
-    function has($filename, $uid)
+    public function has($filename, $uid)
     {
         $result = $this->_open();
         if (is_a($result, 'PEAR_Error')) {
@@ -550,18 +568,18 @@ class Horde_Kolab_FreeBusy_Cache_DB {
      *
      * @return array|PEAR_Error The list of cache files.
      */
-    function get($uid)
+    public function get($uid)
     {
         $result = $this->_open();
         if (is_a($result, 'PEAR_Error')) {
             return $result;
         }
 
-        $result = array();
+        $result = [];
         if (dba_exists($uid, $this->_db)) {
             $lst = dba_fetch($uid, $this->_db);
             $lst = explode(',', $lst);
-            $result = array_filter($lst, array($this, '_notEmpty'));
+            $result = array_filter($lst, [$this, '_notEmpty']);
         }
         $this->_close();
 
@@ -575,7 +593,7 @@ class Horde_Kolab_FreeBusy_Cache_DB {
      *
      * @return boolean True if the value is set.
      */
-    function _notEmpty($value)
+    public function _notEmpty($value)
     {
         return !empty($value);
     }
@@ -596,9 +614,9 @@ class Horde_Kolab_FreeBusy_Cache_DB {
      * @return FreeBusyACLCache The concrete FreeBusyACLCache
      *                          reference, or false on an error.
      */
-    function &singleton($type, $cache_dir)
+    public function &singleton($type, $cache_dir)
     {
-        static $cachedb = array();
+        static $cachedb = [];
 
         $signature = $type . $cache_dir;
 
@@ -615,7 +633,7 @@ class Horde_Kolab_FreeBusy_Cache_DB {
  * A berkeley db based cache for free/busy data that holds relevant
  * cache files based on folder ACLs.
  *
- * Copyright 2004-2008 Klarälvdalens Datakonsult AB
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -624,14 +642,14 @@ class Horde_Kolab_FreeBusy_Cache_DB {
  * @author  Steffen Hansen <steffen@klaralvdalens-datakonsult.se>
  * @package Kolab_FreeBusy
  */
-class Horde_Kolab_FreeBusy_Cache_DB_acl extends Horde_Kolab_FreeBusy_Cache_DB {
-
+class Horde_Kolab_FreeBusy_Cache_DB_acl extends Horde_Kolab_FreeBusy_Cache_DB
+{
     /**
      * The type of this cache.
      *
      * @var string
      */
-    var $_type = 'acl';
+    public $_type = 'acl';
 
     /**
      * Store permissions on a calender folder.
@@ -645,7 +663,7 @@ class Horde_Kolab_FreeBusy_Cache_DB_acl extends Horde_Kolab_FreeBusy_Cache_DB {
      *
      * @return boolean|PEAR_Error True if successful.
      */
-    function store($filename, $acl, $oldacl, $perm)
+    public function store($filename, $acl, $oldacl, $perm)
     {
         /* We remove the filename from all users listed in the old ACL first */
         foreach ($oldacl as $user => $ac) {
@@ -656,7 +674,7 @@ class Horde_Kolab_FreeBusy_Cache_DB_acl extends Horde_Kolab_FreeBusy_Cache_DB {
         }
 
         /* Now add the filename for all users with the correct permissions */
-        if ($perm !== false ) {
+        if ($perm !== false) {
             foreach ($acl as $user => $ac) {
                 if (strpos($ac, $perm) !== false) {
                     if (!empty($user)) {
@@ -677,7 +695,7 @@ class Horde_Kolab_FreeBusy_Cache_DB_acl extends Horde_Kolab_FreeBusy_Cache_DB {
  * A berkeley db based cache for free/busy data that holds relevant
  * cache files based on extended folder ACLs.
  *
- * Copyright 2004-2008 Klarälvdalens Datakonsult AB
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -686,14 +704,14 @@ class Horde_Kolab_FreeBusy_Cache_DB_acl extends Horde_Kolab_FreeBusy_Cache_DB {
  * @author  Steffen Hansen <steffen@klaralvdalens-datakonsult.se>
  * @package Kolab_FreeBusy
  */
-class Horde_Kolab_FreeBusy_Cache_DB_xacl extends Horde_Kolab_FreeBusy_Cache_DB {
-
+class Horde_Kolab_FreeBusy_Cache_DB_xacl extends Horde_Kolab_FreeBusy_Cache_DB
+{
     /**
      * The type of this cache.
      *
      * @var string
      */
-    var $_type = 'xacl';
+    public $_type = 'xacl';
 
     /**
      * Store permissions on a calender folder.
@@ -704,7 +722,7 @@ class Horde_Kolab_FreeBusy_Cache_DB_xacl extends Horde_Kolab_FreeBusy_Cache_DB {
      *
      * @return boolean|PEAR_Error True if successful.
      */
-    function store($filename, $xacl, $oldxacl)
+    public function store($filename, $xacl, $oldxacl)
     {
         $xacl = explode(' ', $xacl);
         $oldxacl = explode(' ', $oldxacl);
@@ -737,7 +755,7 @@ class Horde_Kolab_FreeBusy_Cache_DB_xacl extends Horde_Kolab_FreeBusy_Cache_DB {
 /**
  * A representation of a cache file.
  *
- * Copyright 2004-2008 Klarälvdalens Datakonsult AB
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -746,35 +764,35 @@ class Horde_Kolab_FreeBusy_Cache_DB_xacl extends Horde_Kolab_FreeBusy_Cache_DB {
  * @author  Steffen Hansen <steffen@klaralvdalens-datakonsult.se>
  * @package Kolab_FreeBusy
  */
-class Horde_Kolab_FreeBusy_Cache_File {
-
+class Horde_Kolab_FreeBusy_Cache_File
+{
     /**
      * The suffix of this cache file.
      *
      * @var string
      */
-    var $_suffix = '';
+    public $_suffix = '';
 
     /**
      * Name of the cache file.
      *
      * @var string
      */
-    var $_filename;
+    public $_filename;
 
     /**
      * Full path to the cache file.
      *
      * @var string
      */
-    var $_file;
+    public $_file;
 
     /**
      * Cache file version.
      *
      * @var int
      */
-    var $_version = 1;
+    public $_version = 1;
 
     /**
      * Construct the Horde_Kolab_FreeBusy_Cache_File instance.
@@ -783,7 +801,7 @@ class Horde_Kolab_FreeBusy_Cache_File {
      * @param string $filename  The file name of the cache file.
      * @param string $suffix    The suffix of the cache file name.
      */
-    function Horde_Kolab_FreeBusy_Cache_File($cache_dir, $filename, $suffix = null)
+    public function Horde_Kolab_FreeBusy_Cache_File($cache_dir, $filename, $suffix = null)
     {
         if (!empty($suffix)) {
             $this->_suffix = $suffix;
@@ -799,7 +817,7 @@ class Horde_Kolab_FreeBusy_Cache_File {
      *
      * @return string The full path to the file.
      */
-    function getFile()
+    public function getFile()
     {
         return $this->_file;
     }
@@ -809,13 +827,15 @@ class Horde_Kolab_FreeBusy_Cache_File {
      *
      * @return boolean|PEAR_Error True if successful.
      */
-    function purge()
+    public function purge()
     {
         if (file_exists($this->_file)) {
             $result = @unlink($this->_file);
             if (!$result) {
-                return PEAR::raiseError(sprintf("Failed removing file %s",
-                                                $this->_file));
+                return PEAR::raiseError(sprintf(
+                    "Failed removing file %s",
+                    $this->_file
+                ));
             }
         }
         return true;
@@ -828,7 +848,7 @@ class Horde_Kolab_FreeBusy_Cache_File {
      *
      * @return boolean|PEAR_Error True if successful.
      */
-    function store(&$data)
+    public function store(&$data)
     {
         /* Create directories if missing */
         $fbdirname = dirname($this->_file);
@@ -842,11 +862,13 @@ class Horde_Kolab_FreeBusy_Cache_File {
         /* Store the cache data */
         $fh = fopen($this->_file, 'w');
         if (!$fh) {
-            return PEAR::raiseError(sprintf("Failed creating cache file %s!",
-                                            $this->_file));
+            return PEAR::raiseError(sprintf(
+                "Failed creating cache file %s!",
+                $this->_file
+            ));
         }
-        fwrite($fh, serialize(array('version' => $this->_version,
-                                    'data' => $data)));
+        fwrite($fh, serialize(['version' => $this->_version,
+            'data' => $data]));
         fclose($fh);
         return true;
     }
@@ -856,30 +878,44 @@ class Horde_Kolab_FreeBusy_Cache_File {
      *
      * @return mixed|PEAR_Error The data retrieved from the cache file.
      */
-    function &load()
+    public function &load()
     {
         $file = @file_get_contents($this->_file);
         if ($file === false) {
-            return PEAR::raiseError(sprintf("%s failed reading cache file %s!",
-                                            get_class($this), $this->_file));
+            return PEAR::raiseError(sprintf(
+                "%s failed reading cache file %s!",
+                get_class($this),
+                $this->_file
+            ));
         }
         $cache = @unserialize($file);
         if ($cache === false) {
-            return PEAR::raiseError(sprintf("%s failed to unserialize cache data from file %s!",
-                                            get_class($this), $this->_file));
+            return PEAR::raiseError(sprintf(
+                "%s failed to unserialize cache data from file %s!",
+                get_class($this),
+                $this->_file
+            ));
         }
         if (!isset($cache['version'])) {
-            return PEAR::raiseError(sprintf("Cache file %s lacks version data!",
-                                            $this->_file));
+            return PEAR::raiseError(sprintf(
+                "Cache file %s lacks version data!",
+                $this->_file
+            ));
         }
         $this->_version = $cache['version'];
         if (!isset($cache['data'])) {
-            return PEAR::raiseError(sprintf("Cache file %s lacks data!",
-                                            $this->_file));
+            return PEAR::raiseError(sprintf(
+                "Cache file %s lacks data!",
+                $this->_file
+            ));
         }
         if ($cache['version'] != $this->_version) {
-            return PEAR::raiseError(sprintf("Cache file %s has version %s while %s is required!",
-                                            $this->_file, $cache['version'], $this->_version));
+            return PEAR::raiseError(sprintf(
+                "Cache file %s has version %s while %s is required!",
+                $this->_file,
+                $cache['version'],
+                $this->_version
+            ));
         }
         return $cache['data'];
     }
@@ -891,7 +927,7 @@ class Horde_Kolab_FreeBusy_Cache_File {
      *
      * @return boolean|PEAR_Error True if successful.
      */
-    function _maketree($dirname)
+    public function _maketree($dirname)
     {
         $base = substr($dirname, 0, strrpos($dirname, '/'));
         $base = str_replace(".", "^", $base);
@@ -902,7 +938,7 @@ class Horde_Kolab_FreeBusy_Cache_File {
             }
         }
         if (!file_exists($dirname)) {
-            $result = @mkdir($dirname, 0755);
+            $result = @mkdir($dirname, 0o755);
             if (!$result) {
                 return PEAR::raiseError(sprintf("Error creating directory %s", $dirname));
             }
@@ -914,7 +950,7 @@ class Horde_Kolab_FreeBusy_Cache_File {
 /**
  * A cache file for partial free/busy information.
  *
- * Copyright 2004-2008 Klarälvdalens Datakonsult AB
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -923,14 +959,14 @@ class Horde_Kolab_FreeBusy_Cache_File {
  * @author  Steffen Hansen <steffen@klaralvdalens-datakonsult.se>
  * @package Kolab_FreeBusy
  */
-class Horde_Kolab_FreeBusy_Cache_File_pvcal extends Horde_Kolab_FreeBusy_Cache_File {
-
+class Horde_Kolab_FreeBusy_Cache_File_pvcal extends Horde_Kolab_FreeBusy_Cache_File
+{
     /**
      * The suffix of this cache file.
      *
      * @var string
      */
-    var $_suffix = 'pvc';
+    public $_suffix = 'pvc';
 
     /**
      * Store partial free/busy infomation in the cache file.
@@ -939,7 +975,7 @@ class Horde_Kolab_FreeBusy_Cache_File_pvcal extends Horde_Kolab_FreeBusy_Cache_F
      *
      * @return boolean|PEAR_Error True if successful.
      */
-    function storePVcal(&$pvcal)
+    public function storePVcal(&$pvcal)
     {
         return $this->store($pvcal);
     }
@@ -951,7 +987,7 @@ class Horde_Kolab_FreeBusy_Cache_File_pvcal extends Horde_Kolab_FreeBusy_Cache_F
      *
      * @return Horde_Icalendar|PEAR_Error The data retrieved from the cache file.
      */
-    function &loadPVcal($extended)
+    public function &loadPVcal($extended)
     {
         $pvcal = $this->load();
         if (is_a($pvcal, 'PEAR_Error')) {
@@ -961,7 +997,7 @@ class Horde_Kolab_FreeBusy_Cache_File_pvcal extends Horde_Kolab_FreeBusy_Cache_F
             $components = &$pvcal->getComponents();
             foreach ($components as $component) {
                 if ($component->getType() == 'vFreebusy') {
-                    $component->_extraParams = array();
+                    $component->_extraParams = [];
                 }
             }
         }
@@ -973,7 +1009,7 @@ class Horde_Kolab_FreeBusy_Cache_File_pvcal extends Horde_Kolab_FreeBusy_Cache_F
      *
      * @return int The last modification date.
      */
-    function getMtime()
+    public function getMtime()
     {
         return filemtime($this->_file);
     }
@@ -982,7 +1018,7 @@ class Horde_Kolab_FreeBusy_Cache_File_pvcal extends Horde_Kolab_FreeBusy_Cache_F
 /**
  * A cache file for complete free/busy information.
  *
- * Copyright 2004-2008 Klarälvdalens Datakonsult AB
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -991,28 +1027,28 @@ class Horde_Kolab_FreeBusy_Cache_File_pvcal extends Horde_Kolab_FreeBusy_Cache_F
  * @author  Steffen Hansen <steffen@klaralvdalens-datakonsult.se>
  * @package Kolab_FreeBusy
  */
-class Horde_Kolab_FreeBusy_Cache_File_vcal extends Horde_Kolab_FreeBusy_Cache_File {
-
+class Horde_Kolab_FreeBusy_Cache_File_vcal extends Horde_Kolab_FreeBusy_Cache_File
+{
     /**
      * The suffix of this cache file.
      *
      * @var string
      */
-    var $_suffix = 'vc';
+    public $_suffix = 'vc';
 
     /**
      * Cache file version.
      *
      * @var int
      */
-    var $_version = 2;
+    public $_version = 2;
 
     /**
      * Cached data.
      *
      * @var array
      */
-    var $_data;
+    public $_data;
 
     /**
      * Construct the Horde_Kolab_FreeBusy_Cache_File_vcal instance.
@@ -1021,7 +1057,7 @@ class Horde_Kolab_FreeBusy_Cache_File_vcal extends Horde_Kolab_FreeBusy_Cache_Fi
      * @param string  $filename  The file name of the cache file.
      * @param boolean $extended  Does the cache hold extended data?
      */
-    function Horde_Kolab_FreeBusy_Cache_File_vcal($cache_dir, $filename, $extended)
+    public function Horde_Kolab_FreeBusy_Cache_File_vcal($cache_dir, $filename, $extended)
     {
         $extension = empty($extended) ? 'vc' : 'xvc';
         parent::Horde_Kolab_FreeBusy_Cache_File($cache_dir, $filename, $extension);
@@ -1036,10 +1072,10 @@ class Horde_Kolab_FreeBusy_Cache_File_vcal extends Horde_Kolab_FreeBusy_Cache_Fi
      *
      * @return boolean|PEAR_Error True if successful.
      */
-    function storeVcal(&$vcal, &$mtimes)
+    public function storeVcal(&$vcal, &$mtimes)
     {
-        $data = array('vcal' => $vcal,
-                      'mtimes' => $mtimes);
+        $data = ['vcal' => $vcal,
+            'mtimes' => $mtimes];
         return $this->store($data);
     }
 
@@ -1048,7 +1084,7 @@ class Horde_Kolab_FreeBusy_Cache_File_vcal extends Horde_Kolab_FreeBusy_Cache_Fi
      *
      * @return Horde_Icalendar|PEAR_Error The retrieved free/busy information.
      */
-    function &loadVcal()
+    public function &loadVcal()
     {
         if ($this->_data) {
             return $this->_data;
@@ -1071,7 +1107,7 @@ class Horde_Kolab_FreeBusy_Cache_File_vcal extends Horde_Kolab_FreeBusy_Cache_Fi
      *
      * @return boolean|PEAR_Error True if the cache expired.
      */
-    function expired($files)
+    public function expired($files)
     {
         $result = $this->load();
         if (is_a($result, 'PEAR_Error')) {
@@ -1106,7 +1142,7 @@ class Horde_Kolab_FreeBusy_Cache_File_vcal extends Horde_Kolab_FreeBusy_Cache_Fi
                 $attr = $component->getAttribute('DTSTAMP');
                 if (!empty($attr) && !is_a($attr, 'PEAR_Error')) {
                     //Should be configurable
-                    if (time() - (int)$attr > 259200) {
+                    if (time() - (int) $attr > 259200) {
                         return true;
                     }
                 }
@@ -1122,7 +1158,7 @@ class Horde_Kolab_FreeBusy_Cache_File_vcal extends Horde_Kolab_FreeBusy_Cache_Fi
  * ACL storage and is required to hold the old ACL list for updates to
  * the DB based cache.
  *
- * Copyright 2004-2008 Klarälvdalens Datakonsult AB
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -1131,21 +1167,21 @@ class Horde_Kolab_FreeBusy_Cache_File_vcal extends Horde_Kolab_FreeBusy_Cache_Fi
  * @author  Steffen Hansen <steffen@klaralvdalens-datakonsult.se>
  * @package Kolab_FreeBusy
  */
-class Horde_Kolab_FreeBusy_Cache_File_acl extends Horde_Kolab_FreeBusy_Cache_File {
-
+class Horde_Kolab_FreeBusy_Cache_File_acl extends Horde_Kolab_FreeBusy_Cache_File
+{
     /**
      * The suffix of this cache file.
      *
      * @var string
      */
-    var $_suffix = 'acl';
+    public $_suffix = 'acl';
 
     /**
      * Link to the ACL stored in a data base.
      *
      * @var Horde_Kolab_FreeBusy_Cache_DB
      */
-    var $_acls;
+    public $_acls;
 
     /**
      * Construct the Horde_Kolab_FreeBusy_Cache_File_acl instance.
@@ -1153,7 +1189,7 @@ class Horde_Kolab_FreeBusy_Cache_File_acl extends Horde_Kolab_FreeBusy_Cache_Fil
      * @param string $cache_dir The path to the cache direcory.
      * @param string $filename  The file name of the cache file.
      */
-    function Horde_Kolab_FreeBusy_Cache_File_acl($cache_dir, $filename)
+    public function Horde_Kolab_FreeBusy_Cache_File_acl($cache_dir, $filename)
     {
         $this->_acls = &Horde_Kolab_FreeBusy_Cache_DB::singleton('acl', $cache_dir);
         parent::Horde_Kolab_FreeBusy_Cache_File($cache_dir, $filename, 'acl');
@@ -1164,14 +1200,14 @@ class Horde_Kolab_FreeBusy_Cache_File_acl extends Horde_Kolab_FreeBusy_Cache_Fil
      *
      * @return boolean|PEAR_Error True if successful.
      */
-    function purge()
+    public function purge()
     {
         $oldacl = $this->load();
         if (is_a($oldacl, 'PEAR_Error')) {
-            $oldacl = array();
+            $oldacl = [];
         }
 
-        $result = $this->_acls->store($this->_filename, array(), $oldacl, false);
+        $result = $this->_acls->store($this->_filename, [], $oldacl, false);
         if (is_a($result, 'PEAR_Error')) {
             return $result;
         }
@@ -1188,29 +1224,29 @@ class Horde_Kolab_FreeBusy_Cache_File_acl extends Horde_Kolab_FreeBusy_Cache_Fil
      *
      * @return boolean|PEAR_Error True if successful.
      */
-    function storeACL(&$acl, $relevance, $append = false)
+    public function storeACL(&$acl, $relevance, $append = false)
     {
         if (!$append) {
             $oldacl = $this->load();
             if (is_a($oldacl, 'PEAR_Error')) {
-                $oldacl = array();
+                $oldacl = [];
             }
             $acl = array_merge($oldacl, $acl);
         } else {
-            $oldacl = array();
+            $oldacl = [];
         }
 
         /* Handle relevance */
         switch ($relevance) {
-        case 'readers':
-            $perm = 'r';
-            break;
-        case 'nobody':
-            $perm = false;
-            break;
-        case 'admins':
-        default:
-            $perm = 'a';
+            case 'readers':
+                $perm = 'r';
+                break;
+            case 'nobody':
+                $perm = false;
+                break;
+            case 'admins':
+            default:
+                $perm = 'a';
         }
 
         $result = $this->_acls->store($this->_filename, $acl, $oldacl, $perm);
@@ -1231,7 +1267,7 @@ class Horde_Kolab_FreeBusy_Cache_File_acl extends Horde_Kolab_FreeBusy_Cache_Fil
  * DB based ACL storage and is required to hold the old ACL list for
  * updates to the DB based cache.
  *
- * Copyright 2004-2008 Klarälvdalens Datakonsult AB
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -1240,21 +1276,21 @@ class Horde_Kolab_FreeBusy_Cache_File_acl extends Horde_Kolab_FreeBusy_Cache_Fil
  * @author  Steffen Hansen <steffen@klaralvdalens-datakonsult.se>
  * @package Kolab_FreeBusy
  */
-class Horde_Kolab_FreeBusy_Cache_File_xacl extends Horde_Kolab_FreeBusy_Cache_File {
-
+class Horde_Kolab_FreeBusy_Cache_File_xacl extends Horde_Kolab_FreeBusy_Cache_File
+{
     /**
      * The suffix of this cache file.
      *
      * @var string
      */
-    var $_suffix = 'xacl';
+    public $_suffix = 'xacl';
 
     /**
      * Link to the ACL stored in a data base.
      *
      * @var Horde_Kolab_FreeBusy_Cache_DB
      */
-    var $_xacls;
+    public $_xacls;
 
     /**
      * Construct the Horde_Kolab_FreeBusy_Cache_File_xacl instance.
@@ -1262,7 +1298,7 @@ class Horde_Kolab_FreeBusy_Cache_File_xacl extends Horde_Kolab_FreeBusy_Cache_Fi
      * @param string $cache_dir The path to the cache direcory.
      * @param string $filename  The file name of the cache file.
      */
-    function Horde_Kolab_FreeBusy_Cache_File_xacl($cache_dir, $filename)
+    public function Horde_Kolab_FreeBusy_Cache_File_xacl($cache_dir, $filename)
     {
         $this->_xacls = &Horde_Kolab_FreeBusy_Cache_DB::singleton('xacl', $cache_dir);
         parent::Horde_Kolab_FreeBusy_Cache_File($cache_dir, $filename, 'xacl');
@@ -1273,7 +1309,7 @@ class Horde_Kolab_FreeBusy_Cache_File_xacl extends Horde_Kolab_FreeBusy_Cache_Fi
      *
      * @return boolean|PEAR_Error True if successful.
      */
-    function purge()
+    public function purge()
     {
         $oldxacl = $this->load();
         if (is_a($oldxacl, 'PEAR_Error')) {
@@ -1296,7 +1332,7 @@ class Horde_Kolab_FreeBusy_Cache_File_xacl extends Horde_Kolab_FreeBusy_Cache_Fi
      *
      * @return boolean|PEAR_Error True if successful.
      */
-    function storeXACL(&$xacl, &$acl)
+    public function storeXACL(&$xacl, &$acl)
     {
         $oldxacl = $this->load();
         if (is_a($oldxacl, 'PEAR_Error')) {

@@ -1,20 +1,21 @@
 <?php
+
 /**
  * A view for regenerating the Kolab Free/Busy cache.
  *
- * Copyright 2009 Klarälvdalens Datakonsult AB
+ * Copyright 2009-2026 Klarälvdalens Datakonsult AB
  *
  * @author  Gunnar Wrobel <p@rdus.de>
  * @package Kolab_FreeBusy
  */
 
-class Horde_Kolab_FreeBusy_Report {
+class Horde_Kolab_FreeBusy_Report
+{
+    public $_break = '<br/>';
 
-    var $_break = '<br/>';
+    public $_errors = [];
 
-    var $_errors = array();
-
-    function Horde_Kolab_FreeBusy_Report()
+    public function Horde_Kolab_FreeBusy_Report()
     {
         if (PHP_SAPI == 'cli') {
             $this->_break = "\n";
@@ -27,26 +28,31 @@ class Horde_Kolab_FreeBusy_Report {
         }
     }
 
-    function start()
+    public function start()
     {
         echo Horde_Kolab_FreeBusy_Translation::t("Starting to regenerate the free/busy cache...");
         $this->linebreak(2);
     }
 
-    function success($calendar)
+    public function success($calendar)
     {
-        echo sprintf(Horde_Kolab_FreeBusy_Translation::t("Successfully regenerated calendar \"%s\"!"),
-                     $calendar);
+        echo sprintf(
+            Horde_Kolab_FreeBusy_Translation::t("Successfully regenerated calendar \"%s\"!"),
+            $calendar
+        );
         $this->linebreak(1);
     }
 
-    function failure($calendar, $error)
+    public function failure($calendar, $error)
     {
-        $this->_errors[] = sprintf(Horde_Kolab_FreeBusy_Translation::t("Failed regenerating calendar %s: %s"),
-                                   $calendar, $error->getMessage());
+        $this->_errors[] = sprintf(
+            Horde_Kolab_FreeBusy_Translation::t("Failed regenerating calendar %s: %s"),
+            $calendar,
+            $error->getMessage()
+        );
     }
 
-    function stop()
+    public function stop()
     {
         if (!empty($this->_errors)) {
             $this->linebreak(1);
@@ -64,7 +70,7 @@ class Horde_Kolab_FreeBusy_Report {
         }
     }
 
-    function linebreak($count = 1)
+    public function linebreak($count = 1)
     {
         for ($i = 0; $i < $count; $i++) {
             echo $this->_break;

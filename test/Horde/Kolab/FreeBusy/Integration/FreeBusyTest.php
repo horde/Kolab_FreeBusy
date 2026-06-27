@@ -1,4 +1,7 @@
 <?php
+
+use Horde\Util\Util;
+
 /**
  * Test the Kolab free/busy system.
  *
@@ -18,19 +21,19 @@ require_once 'Horde/Autoloader.php';
 /**
  * Test the Kolab free/busy system.
  *
- * Copyright 2008-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2008-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
- * 
+ *
  * @category Kolab
  * @package  Kolab_FreeBusy
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
 class Horde_Kolab_FreeBusy_Integration_FreeBusyTest extends PHPUnit_Framework_TestCase
 {
-
     /**
      * Test setup.
      *
@@ -48,9 +51,11 @@ class Horde_Kolab_FreeBusy_Integration_FreeBusyTest extends PHPUnit_Framework_Te
         $conf['kolab']['freebusy']['server'] = 'https://fb.example.org/freebusy';
         $conf['fb']['use_acls'] = true;
 
-        $this->storage = $this->authenticate($world['auth'],
-					     'wrobel@example.org',
-					     'none');
+        $this->storage = $this->authenticate(
+            $world['auth'],
+            'wrobel@example.org',
+            'none'
+        );
 
         $this->folder = $this->prepareNewFolder($this->storage, 'Calendar', 'event', true);
         $this->server = $world['server'];
@@ -66,12 +71,12 @@ class Horde_Kolab_FreeBusy_Integration_FreeBusyTest extends PHPUnit_Framework_Te
     {
         $folder = $this->storage->getShare('INBOX/Calendar', 'event');
         $data   = $this->storage->getData($folder, 'event', 1);
-        $object = array(
+        $object = [
             'uid' => 1,
             'summary' => 'test',
             'start-date' => $start,
             'end-date' => $start + 120,
-        );
+        ];
 
         /* Add the event */
         $result = $data->save($object);
@@ -102,7 +107,7 @@ class Horde_Kolab_FreeBusy_Integration_FreeBusyTest extends PHPUnit_Framework_Te
         $p = $vfb->getBusyPeriods();
 
         $this->assertTrue($p[$start] == $start + 120);
-   }
+    }
 
     /**
      * Test triggering.
@@ -114,7 +119,7 @@ class Horde_Kolab_FreeBusy_Integration_FreeBusyTest extends PHPUnit_Framework_Te
         $_GET['folder'] = 'wrobel@example.org/Calendar';
         $_GET['extended'] = '1';
 
-        $req_folder = Horde_Util::getFormData('folder', '');
+        $req_folder = Util::getFormData('folder', '');
         $access = new Horde_Kolab_FreeBusy_Access();
         $result = $access->parseFolder($req_folder);
         $this->assertEquals('wrobel@example.org', $access->owner);
@@ -151,8 +156,10 @@ class Horde_Kolab_FreeBusy_Integration_FreeBusyTest extends PHPUnit_Framework_Te
 
         $this->_addEvent($start);
 
-        $this->assertTrue($this->auth->authenticate('test@example.org',
-                                                        array('password' => 'test')));
+        $this->assertTrue($this->auth->authenticate(
+            'test@example.org',
+            ['password' => 'test']
+        ));
 
         $_GET['folder'] = 'wrobel@example.org/Calendar';
         $_GET['extended'] = '1';

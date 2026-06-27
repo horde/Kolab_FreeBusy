@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Test the OWA parser.
  *
@@ -15,8 +16,8 @@
 /**
  * Test the OWA parser.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
- * Copyright 2011 Kolab Systems AG
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Kolab Systems AG
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -27,9 +28,9 @@
  * @author     Gunnar Wrobel <wrobel@pardus.de>
  * @author     Mathieu Parent <math.parent@gmail.com>
  * @license    http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
-class Horde_Kolab_FreeBusy_Unit_Freebusy_Helper_OwaTest
-extends PHPUnit_Framework_TestCase
+class Horde_Kolab_FreeBusy_Unit_Freebusy_Helper_OwaTest extends PHPUnit_Framework_TestCase
 {
     public function setUp()
     {
@@ -51,7 +52,8 @@ extends PHPUnit_Framework_TestCase
     {
         $owa = new Horde_Kolab_FreeBusy_Freebusy_Helper_Owa(
             fopen(
-                __DIR__ . '/../../../fixtures/owa_freebusy.xml', 'r'
+                __DIR__ . '/../../../fixtures/owa_freebusy.xml',
+                'r'
             )
         );
         $this->assertContains('a:response', (string) $owa);
@@ -71,7 +73,8 @@ extends PHPUnit_Framework_TestCase
     {
         $owa = new Horde_Kolab_FreeBusy_Freebusy_Helper_Owa(
             fopen(
-                __DIR__ . '/../../../fixtures/owa_freebusy.xml', 'r'
+                __DIR__ . '/../../../fixtures/owa_freebusy.xml',
+                'r'
             )
         );
         $result = $owa->convert(
@@ -80,10 +83,10 @@ extends PHPUnit_Framework_TestCase
             30
         );
         $this->assertEquals(
-            array (
+            [
                 0 => '2009-09-25 13:00:00 - 2009-09-25 14:00:00: busy',
-                1 => '2009-09-25 16:00:00 - 2009-09-25 19:00:00: busy'
-            ),
+                1 => '2009-09-25 16:00:00 - 2009-09-25 19:00:00: busy',
+            ],
             $this->_readable($result['user1@example.com'])
         );
     }
@@ -92,7 +95,8 @@ extends PHPUnit_Framework_TestCase
     {
         $owa = new Horde_Kolab_FreeBusy_Freebusy_Helper_Owa(
             fopen(
-                __DIR__ . '/../../../fixtures/owa_freebusy.xml', 'r'
+                __DIR__ . '/../../../fixtures/owa_freebusy.xml',
+                'r'
             )
         );
         $result = $owa->convert(
@@ -101,17 +105,17 @@ extends PHPUnit_Framework_TestCase
             30
         );
         $this->assertEquals(
-            array (
+            [
                 0 => '2009-09-25 03:00:00 - 2009-09-25 05:00:00: busy',
-                1 => '2009-09-25 12:30:00 - 2009-09-25 14:30:00: tentative'
-            ),
+                1 => '2009-09-25 12:30:00 - 2009-09-25 14:30:00: tentative',
+            ],
             $this->_readable($result['user2@example.com'])
         );
     }
 
     private function _readable($result)
     {
-        $strings = array();
+        $strings = [];
         foreach ($result as $element) {
             $strings[] = sprintf(
                 '%s - %s: %s',

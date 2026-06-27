@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This provider deals with data from the local server.
  *
@@ -13,7 +14,7 @@
 /**
  * This provider deals with data from the local server.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If
  * you did not receive this file, see
@@ -24,8 +25,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Provider_Local
-implements Horde_Kolab_FreeBusy_Provider
+class Horde_Kolab_FreeBusy_Provider_Local implements Horde_Kolab_FreeBusy_Provider
 {
     /**
      * The owner of the data.
@@ -48,9 +48,9 @@ implements Horde_Kolab_FreeBusy_Provider
      * @param Horde_Kolab_FreeBusy_User  $user   The user accessing the data.
      */
     public function __construct(
-        Horde_Kolab_FreeBusy_Owner $owner, Horde_Kolab_FreeBusy_User $user
-    )
-    {
+        Horde_Kolab_FreeBusy_Owner $owner,
+        Horde_Kolab_FreeBusy_User $user
+    ) {
         $this->_owner  = $owner;
         $this->_user   = $user;
     }
@@ -65,13 +65,14 @@ implements Horde_Kolab_FreeBusy_Provider
      */
     public function trigger(
         Horde_Controller_Response $response,
-        $params = array()
-    )
-    {
-        $this->logger->debug(sprintf("Starting generation of free/busy data for user %s",
-                                     $this->params->callee));
+        $params = []
+    ) {
+        $this->logger->debug(sprintf(
+            "Starting generation of free/busy data for user %s",
+            $this->params->callee
+        ));
 
-        $params = array('extended' => $this->params->type == 'xfb');
+        $params = ['extended' => $this->params->type == 'xfb'];
 
         // @todo: Reconsider this. We have been decoupled from the
         // global context here but reinjecting this value seems
@@ -97,10 +98,8 @@ implements Horde_Kolab_FreeBusy_Provider
      */
     public function fetch(
         Horde_Controller_Response $response,
-        $params = array()
-    )
-    {
-    }
+        $params = []
+    ) {}
 
     /**
      * Delete data of an owner.
@@ -112,10 +111,8 @@ implements Horde_Kolab_FreeBusy_Provider
      */
     public function delete(
         Horde_Controller_Response $response,
-        $params = array()
-    )
-    {
-    }
+        $params = []
+    ) {}
 
     /**
      * Regenerate all data accessible to the current user.
@@ -127,8 +124,6 @@ implements Horde_Kolab_FreeBusy_Provider
      */
     public function regenerate(
         Horde_Controller_Response $response,
-        $params = array()
-    )
-    {
-    }
+        $params = []
+    ) {}
 }

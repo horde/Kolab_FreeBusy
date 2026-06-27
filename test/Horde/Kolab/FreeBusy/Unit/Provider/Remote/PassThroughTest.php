@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Test the remote pass-through provider.
  *
@@ -14,7 +15,7 @@
 /**
  * Test the remote pass-through provider.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -24,9 +25,9 @@
  * @subpackage UnitTests
  * @author     Gunnar Wrobel <wrobel@pardus.de>
  * @license    http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
-class Horde_Kolab_FreeBusy_Unit_Provider_Remote_PassThroughTest
-extends Horde_Kolab_FreeBusy_TestCase
+class Horde_Kolab_FreeBusy_Unit_Provider_Remote_PassThroughTest extends Horde_Kolab_FreeBusy_TestCase
 {
     public function testPassThrough()
     {
@@ -55,7 +56,7 @@ extends Horde_Kolab_FreeBusy_TestCase
     public function testExtendedPassThroughTriggerUrl()
     {
         $headers = $this->_trigger(
-            array('extended' => true)
+            ['extended' => true]
         )->getHeaders();
         $this->assertEquals(
             'https://mail%40example.org:TEST@example.com/freebusy/trigger/remote%40example.org/test.pxfb',
@@ -66,7 +67,7 @@ extends Horde_Kolab_FreeBusy_TestCase
     public function testExtendedPassThroughFetchUrl()
     {
         $headers = $this->_fetch(
-            array('extended' => true)
+            ['extended' => true]
         )->getHeaders();
         $this->assertEquals(
             'https://mail%40example.org:TEST@example.com/freebusy/remote%40example.org.xfb',
@@ -74,7 +75,7 @@ extends Horde_Kolab_FreeBusy_TestCase
         );
     }
 
-    private function _trigger($params = array())
+    private function _trigger($params = [])
     {
         $response = new Horde_Controller_Response();
         if (!empty($params['extended'])) {
@@ -86,7 +87,7 @@ extends Horde_Kolab_FreeBusy_TestCase
         return $response;
     }
 
-    private function _fetch($params = array())
+    private function _fetch($params = [])
     {
         $response = new Horde_Controller_Response();
         if (!empty($params['extended'])) {

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Test the status mappers.
  *
@@ -14,7 +15,7 @@
 /**
  * Test the status mappers.
  *
- * Copyright 2011 Kolab Systems AG
+ * Copyright 2011-2026 Kolab Systems AG
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -24,9 +25,9 @@
  * @subpackage UnitTests
  * @author     Gunnar Wrobel <wrobel@pardus.de>
  * @license    http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
-class Horde_Kolab_FreeBusy_Unit_Freebusy_Helper_StatusMapTest
-extends PHPUnit_Framework_TestCase
+class Horde_Kolab_FreeBusy_Unit_Freebusy_Helper_StatusMapTest extends PHPUnit_Framework_TestCase
 {
     public function testFreeIsFreeWithDefault()
     {
@@ -94,10 +95,10 @@ extends PHPUnit_Framework_TestCase
     public function testTentativeIsBusyTentativeWithConfig()
     {
         $mapper = new Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap_Config(
-            array(
-                Horde_Kolab_FreeBusy_Object_Event::STATUS_TENTATIVE =>
-                Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap::STATUS_BUSY_TENTATIVE
-            )
+            [
+                Horde_Kolab_FreeBusy_Object_Event::STATUS_TENTATIVE
+                => Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap::STATUS_BUSY_TENTATIVE,
+            ]
         );
         $this->assertEquals(
             Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap::STATUS_BUSY_TENTATIVE,

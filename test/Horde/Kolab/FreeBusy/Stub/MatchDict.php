@@ -1,6 +1,6 @@
 <?php
-class Horde_Kolab_FreeBusy_Stub_MatchDict
-extends Horde_Kolab_FreeBusy_Controller_MatchDict
+
+class Horde_Kolab_FreeBusy_Stub_MatchDict extends Horde_Kolab_FreeBusy_Controller_MatchDict
 {
     private $_vars;
 

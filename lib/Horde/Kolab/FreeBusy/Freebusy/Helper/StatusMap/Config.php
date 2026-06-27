@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Configured event status to free/busy status mapper.
  *
@@ -13,7 +14,7 @@
 /**
  * Configured event status to free/busy status mapper.
  *
- * Copyright 2011 Kolab Systems AG
+ * Copyright 2011-2026 Kolab Systems AG
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -24,8 +25,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap_Config
-extends Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap_Default
+class Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap_Config extends Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap_Default
 {
     /**
      * The status mapping.
@@ -39,7 +39,7 @@ extends Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap_Default
      *
      * @param array $map The status mapping.
      */
-    public function __construct($map = array())
+    public function __construct($map = [])
     {
         $this->_map = $map;
     }
@@ -59,5 +59,5 @@ extends Horde_Kolab_FreeBusy_Freebusy_Helper_StatusMap_Default
             return parent::map($status);
         }
     }
-  
+
 }

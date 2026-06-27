@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Common functionality for the remote provider.
  *
@@ -13,7 +14,7 @@
 /**
  * Common functionality for the remote provider.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If
  * you did not receive this file, see
@@ -24,8 +25,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-abstract class Horde_Kolab_FreeBusy_Provider_Remote
-implements Horde_Kolab_FreeBusy_Provider
+abstract class Horde_Kolab_FreeBusy_Provider_Remote implements Horde_Kolab_FreeBusy_Provider
 {
     /**
      * The owner of the data.
@@ -50,8 +50,7 @@ implements Horde_Kolab_FreeBusy_Provider
     public function __construct(
         Horde_Kolab_FreeBusy_Owner $owner,
         Horde_Controller_Request $request
-    )
-    {
+    ) {
         $this->_owner   = $owner;
         $this->_request = $request;
     }
@@ -78,14 +77,14 @@ implements Horde_Kolab_FreeBusy_Provider
      * @return string The URL
      */
     protected function getUrlWithCredentials(
-        $username, $password
-    )
-    {
+        $username,
+        $password
+    ) {
         return $this->_getUrl(
             preg_replace(
                 '#(http[s]://)(.*)#',
-                '\1' . urlencode($username) .
-                 ':' .urlencode($password) . '@\2',
+                '\1' . urlencode($username)
+                 . ':' . urlencode($password) . '@\2',
                 $this->_owner->getRemoteServer()
             ),
             $this->_request->getPath()

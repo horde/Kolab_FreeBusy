@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Converts the data from the free/busy resource into a free/busy iCal object,
  *
@@ -15,9 +16,9 @@
 /**
  * Converts the data from the free/busy resource into a free/busy iCal object,
  *
- * Copyright 2004-2010 Klarälvdalens Datakonsult AB
- * Copyright 2008-2017 Horde LLC (http://www.horde.org/)
- * Copyright 2011 Kolab Systems AG
+ * Copyright 2004-2026 Klarälvdalens Datakonsult AB
+ * Copyright 2008-2026 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Kolab Systems AG
  *
  * See the enclosed file LICENSE for license information (LGPL). If
  * you did not receive this file, see
@@ -30,8 +31,7 @@
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Export_Freebusy_Base
-implements Horde_Kolab_FreeBusy_Export_Freebusy
+class Horde_Kolab_FreeBusy_Export_Freebusy_Base implements Horde_Kolab_FreeBusy_Export_Freebusy
 {
     /**
      * The resource to export.
@@ -100,11 +100,11 @@ implements Horde_Kolab_FreeBusy_Export_Freebusy
     private function _today()
     {
         return new Horde_Date(
-            array(
+            [
                 'year' => date('Y'),
                 'month' => date('n'),
-                'mday' => date('j')
-            )
+                'mday' => date('j'),
+            ]
         );
     }
 
@@ -169,7 +169,7 @@ implements Horde_Kolab_FreeBusy_Export_Freebusy
      */
     public function getOrganizerName()
     {
-        $params = array();
+        $params = [];
         $name = $this->_resource->getOwner()->getName();
         if (!empty($name)) {
             $params['cn'] = $name;
@@ -207,7 +207,9 @@ implements Horde_Kolab_FreeBusy_Export_Freebusy
         $vFb = &Horde_iCalendar::newComponent('vfreebusy', $vCal);
 
         $vFb->setAttribute(
-            'ORGANIZER', $this->getOrganizerMail(), $this->getOrganizerName()
+            'ORGANIZER',
+            $this->getOrganizerMail(),
+            $this->getOrganizerName()
         );
         $vFb->setAttribute('DTSTAMP', $this->getDateStamp());
         $vFb->setAttribute('DTSTART', $this->getStart()->timestamp());
@@ -219,15 +221,13 @@ implements Horde_Kolab_FreeBusy_Export_Freebusy
 
         /* Add all the busy periods. */
         foreach (
-            $this->_resource->listEvents($this->getStart(), $this->getEnd())
-            as $event
+            $this->_resource->listEvents($this->getStart(), $this->getEnd()) as $event
         ) {
             $status = $this->_status_map->map($event->getStatus());
             $duration = $event->duration();
             $extra = $event->getEncodedInformation();
             foreach (
-                $event->getBusyTimes($this->getStart(), $this->getEnd())
-                as $busy
+                $event->getBusyTimes($this->getStart(), $this->getEnd()) as $busy
             ) {
                 $vFb->addBusyPeriod($status, $busy, null, $duration, $extra);
             }

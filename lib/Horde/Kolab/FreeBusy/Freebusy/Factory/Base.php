@@ -1,5 +1,7 @@
 <?php
+
 use Horde\Injector\Injector;
+
 /**
  * Factory methods for basic objects required by the free/busy export.
  *
@@ -14,7 +16,7 @@ use Horde\Injector\Injector;
 /**
  * Factory methods for basic objects required by the free/busy export.
  *
- * Copyright 2009-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2009-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you did not
  * receive this file, see
@@ -25,8 +27,7 @@ use Horde\Injector\Injector;
  * @author   Gunnar Wrobel <wrobel@pardus.de>
  * @license  http://www.horde.org/licenses/lgpl21 LGPL 2.1
  */
-class Horde_Kolab_FreeBusy_Freebusy_Factory_Base
-extends Horde_Kolab_FreeBusy_Factory_Base
+class Horde_Kolab_FreeBusy_Freebusy_Factory_Base extends Horde_Kolab_FreeBusy_Factory_Base
 {
     /**
      * Constructor.
@@ -52,7 +53,7 @@ extends Horde_Kolab_FreeBusy_Factory_Base
         $mapper = parent::createMapper();
 
         $configuration = $this->_injector->getInstance('Horde_Kolab_FreeBusy_Configuration');
-        $params = isset($configuration['mapper']) ? $configuration['mapper'] : array();
+        $params = $configuration['mapper'] ?? [];
 
         if (empty($params['controller'])) {
             $params['controller'] = 'freebusy';
@@ -66,44 +67,44 @@ extends Horde_Kolab_FreeBusy_Factory_Base
             || !file_exists($routeFile)) {
             $mapper->connect(
                 ':(owner).:(type)',
-                array(
+                [
                     'controller'   => $params['controller'],
                     'action'       => 'fetch',
-                    'requirements' => array(
+                    'requirements' => [
                         'type'   => '(i|x|v)fb',
-                        'owner' => '[^/]+'),
-                )
+                        'owner' => '[^/]+'],
+                ]
             );
             $mapper->connect(
                 'trigger/*(folder).pfb',
-                array(
+                [
                     'controller'   => $params['controller'],
-                    'action'       => 'trigger'
-                )
+                    'action'       => 'trigger',
+                ]
             );
 
             $mapper->connect(
                 '*(folder).:(type)',
-                array(
+                [
                     'controller'   => $params['controller'],
                     'action'       => 'trigger',
-                    'requirements' => array('type' => '(p|px)fb'),
-                )
+                    'requirements' => ['type' => '(p|px)fb'],
+                ]
             );
             $mapper->connect(
                 'delete/:(owner)',
-                array(
+                [
                     'controller'   => $params['controller'],
                     'action'       => 'delete',
-                    'requirements' => array('owner' => '[^/]+'),
-                )
+                    'requirements' => ['owner' => '[^/]+'],
+                ]
             );
             $mapper->connect(
                 'regenerate',
-                array(
+                [
                     'controller'   => $params['controller'],
                     'action'       => 'regenerate',
-                )
+                ]
             );
         } else {
             // Load application routes.

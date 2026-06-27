@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Test the Kolab user.
  *
@@ -14,7 +15,7 @@
 /**
  * Test the Kolab user.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -24,14 +25,15 @@
  * @subpackage UnitTests
  * @author     Gunnar Wrobel <wrobel@pardus.de>
  * @license    http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
-class Horde_Kolab_FreeBusy_Unit_User_KolabTest
-extends Horde_Kolab_FreeBusy_TestCase
+class Horde_Kolab_FreeBusy_Unit_User_KolabTest extends Horde_Kolab_FreeBusy_TestCase
 {
     public function testGetPrimaryId()
     {
         $this->assertEquals(
-            'mail@example.org', $this->getUser()->getPrimaryId()
+            'mail@example.org',
+            $this->getUser()->getPrimaryId()
         );
     }
 
@@ -43,7 +45,8 @@ extends Horde_Kolab_FreeBusy_TestCase
     public function testGetGroups()
     {
         $this->assertEquals(
-            array('group@example.org'), $this->getKolabUser()->getGroups()
+            ['group@example.org'],
+            $this->getKolabUser()->getGroups()
         );
     }
 

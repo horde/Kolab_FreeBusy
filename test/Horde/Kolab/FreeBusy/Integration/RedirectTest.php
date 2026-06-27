@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Test redirection to remote systems.
  *
@@ -14,7 +15,7 @@
 /**
  * Test redirection to remote systems.
  *
- * Copyright 2011-2017 Horde LLC (http://www.horde.org/)
+ * Copyright 2011-2026 Horde LLC (http://www.horde.org/)
  *
  * See the enclosed file LICENSE for license information (LGPL). If you
  * did not receive this file, see http://www.horde.org/licenses/lgpl21.
@@ -24,20 +25,20 @@
  * @subpackage UnitTests
  * @author     Gunnar Wrobel <wrobel@pardus.de>
  * @license    http://www.horde.org/licenses/lgpl21 LGPL 2.1
+ * @coversNothing
  */
-class Horde_Kolab_FreeBusy_Integration_RedirectTest
-extends Horde_Kolab_FreeBusy_TestCase
+class Horde_Kolab_FreeBusy_Integration_RedirectTest extends Horde_Kolab_FreeBusy_TestCase
 {
     public function testFetchRedirection()
     {
         $output = $this->dispatch(
             '/freebusy/remote@example.com.xfb',
-            array(
-                'writer' => array(
-                    'class' => 'Horde_Controller_ResponseWriter_WebDebug'
-                ),
-                'provider' => array('redirect' => true)
-            )
+            [
+                'writer' => [
+                    'class' => 'Horde_Controller_ResponseWriter_WebDebug',
+                ],
+                'provider' => ['redirect' => true],
+            ]
         );
         $this->assertContains('Location: https://example.com/freebusy//freebusy/remote@example.com.xfb', $output);
     }
@@ -46,16 +47,16 @@ extends Horde_Kolab_FreeBusy_TestCase
     {
         $output = $this->dispatch(
             '/freebusy/remote@example.com.xfb',
-            array(
-                'writer' => array(
-                    'class' => 'Horde_Controller_ResponseWriter_WebDebug'
-                ),
-            ),
-            array(
+            [
+                'writer' => [
+                    'class' => 'Horde_Controller_ResponseWriter_WebDebug',
+                ],
+            ],
+            [
                 'Horde_Http_Client' => $this->getHttpClient(
                     'RESPONSE'
-                )
-            )
+                ),
+            ]
         );
         $this->assertContains('RESPONSE', $output);
     }
