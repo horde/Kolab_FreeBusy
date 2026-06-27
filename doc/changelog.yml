@@ -1,0 +1,81 @@
+---
+1.0.0:
+  api: 1.0.0
+  state:
+    release: stable
+    api: stable
+  date: 2026-06-27
+  license:
+    identifier: LGPL-2.1-only
+    uri: https://spdx.org/licenses/LGPL-2.1-only.html
+  notes: "chore: refresh qc fixes and platform deps\nchore: Update workflow dependency\nrefactor(injector): Widen type hints from Horde_Injector to Horde_Injector|Injector\nUpdate metadata and workflows for PHP 8 support\nAdd CI job for satis repo update\nAdd warning against using this master branch for patches\nRegenerate composer.json\nUpdate supported PHP versions and configuration names.\nAdd chomp character.\nEnable PHP 7.3 CI.\nUpdate package definitions.\nFix getting exit code on PHP 7.2+.\nMark Chuck and Michael as inactive.\nFix name/description.\nCreate CHANGES for all components.\nRegenerate package.xml from changelog.yml.\nBuild changelog.yml from existing changelog(s).\nUpdate .horde.yml with extended information.\nUpdate composer.json.\nEnable 7.2 builds.\nPEAR on 5.6 and 7.0 is fixed.\nUpdate file list\nMove phpunit configuration to base directory.\nIndicate markup language.\nUpdate references to COPYING files.\nUse LICENSE consistently and move to base directory.\nStop flooding #horde channel.\nUse https URLs.\nRemove incorrect links.\nInstall all dependencies but PECL extensions.\nHopefully this finally fixes Travis builds now.\nAlways discover channel manually, due to Travis bug.\nFix Travis tests.\nAdd Travis configuration and .gitignore files.\nAdd type parameter to .horde.yml files.\nUpdate composer information.\nUpdated composer definitions.\nRename horde.yml files.\nStandardize library full names.\nGenerate horde.yml files for all components.\nHappy New Year!\nUse HTTPS.\nNow that all tests pass on PHP 7, bump supported PHP version at least for all packages that have tests.\nHappy New Year!\nCS: Lowercase php keywords (especially instanceof / implements / extends)\nUpdate uk translation.\nBFN\nphpdoc\nUse Horde_String's locale-independent methods.\nHappy New Year!\nBumping required version of Horde_Translation to 2.2.0\nAuto detecting locale directory, removing lots overloading of methods that aren't needed anymore.\nWe don't need no English translation.\nUse 'static' keyword in the correct order as per PSR-2.\nUpdate pt_BR translation.\nExclude BC breaking PHP versions.\nUpdated\nUpdate de translation.\nHorde::logMessage -> Horde::log\nHappy New Year!\nAdd composer.json to packages/libraries\nUpdate es translation.\nUpdate eu translation.\nUpdate sk translation.\nHappy New Year!\nUpdate eu translation.\nAdd/update Horde_Test dependencies.\nSetup tests without requiring any modification of Horde_Test glue files.\nRemove obsolete phpdoc since tags\nUpdate ja translation.\nStable versions.\nFix setting ACLs.\nFix method name.\nBump minimum versions to beta1.\nClean up the rest of the dependencies for Horde 5\nUpdate dep versions for Crypt, Data, Date, Date_Parser, Db\nExclude pre-releases of higher major versions too.\nFix log levels.\nFix TODO location.\nAll packages require PHP 5.3.0 now.\nUse __DIR__.\nUpdate fi translation.\nUpdate es translation.\nUpdated\nHappy New Year!\nStandardize copyright lines.\nAdd URL.\nLLC\nUpdate ja translation.\n[jan] Fix tests to work with PHPUnit 3.6.\nFix PEAR install errors\nUpdate et translation.\nRemove redundant/wordy introductions in our package descriptions\nUpdate hr translation.\nFix tests.\nUpdate lv translation.\nBe less strict about the result.\nEnsure this does not try to modify headers. Check return value.\nMark incomplete.\nUpdate pt_BR translation.\nUpdate file listings.\nForgot one level\nMoving COPYING file, copyright related edits\nUpdate German translation.\nUpdated\nComment region.\nUpdate package.xml.\nEvent and OWA test.\nAdd missing owner, remove unused method.\nOWA resource handler.\nAdapt to the Provider interface.\nUpdated event object.\nAdd exceptions.\nClean-up export.\nCorrect some broken sections in these classes.\nAdd OWA parser and status mapper.\nComplete testing the remote providers.\nExtract methods.\nLet the injector create the instances.\nAllow injecting the injector.\nAdapt the providers to the new controller system and use the request path again.\nLet the controller delegate to the specific data provider.\nAdd the necessary stub modifications to make the provider test work.\nIntegrate provider factory into the main factory.\nCorrected user log decorator.\nAdd missing classes.\nCleanup owner classes.\nTest and fix the log decorator for the user.\nRename method.\nImplement missing getPassword() function.\nFix parameter name.\nProvide additional match dictionaries.\nFix parameter name.\ngetId() -> getUser()\nMove the owner parameter to using the match dictionary.\nSwitch to Horde_Controller_Request.\nRename test.\nExtract the interface the factories must have.\nSimplify the RequestConfiguration handler and generate the controller class name in the factory.\nTest the route analysis.\nFix argument order.\nRemove deleted test base.\nReorganized the factory hierarchy.\nMove the provider hieararchy.\nMove to keep as reminder for the older integration tests.\nAdapt to the newer Horde_Controller package.\nAdd the basis for different data providers - starting with the remote data handler.\nDefault password is null. Support retrieving the user pass.\nMake the owner work again. Imported FW3 code and adapted to Horde 4.\nMake the accessing user work again. Imported FW3 code and adapted to Horde 4.\nCorrect how the input parameters are handled.\nClass name fixes.\nClass -> Unit, Mock -> Stub\nFix typos.\nStart connecting to Kolab_Storage.\nAdded resource name parameter.\nContinued refactoring the trigger action. Nearly there...\nStarted connecting frontend and backend. Needs to be completed.\nThe core data export has been refactored.\nStyle.\nStarted the basic resource definitions. Update the test suite and added testing for some of the new classes.\nBroken intermediate stage. Decided to start with triggering calenders. The next step would be to create a calendar driver that handles the imap connection. The second step would be to store the calendar trigger result in a cache driver. The cache driver probably needs to be specific to the cached data type.\nUpdate/add lv translation.\nRemove dot at end of summaries (lintian warning)\nUpdate lt translation.\nUpdate uk translation.\nUpdate pt_BR translation.\nUpdate es translation.\nUpdate es translation.\nUpdate fi translation.\nUpdate fi translation.\nUpdate ja translation.\nStreamline changelogs, update developers.\n<notes> must not be emtpy.\nBump versions, reset release notes.\nFix package names.\nSet minimum version numbers.\nConsistent versions and other cleanup in preparation for alpha releases.\nConsistently use the same minimum PHP and PEAR installer versions.\nFix the location of the locale files for the installed situation now that packages are prefixed with \"Horde_\".\nPrefix PEAR package names with Horde_ to avoid file name collisions.\nRemove non-maintainers, fix user names.\nUpdate de translation.\nUpdated\nHappy New Year!\nEnsure the directory path provided by the classes extending Horde_Translation always provide an absolute path.\nMore iCalendar -> Icalendar changes\nConvert framework packages to new static translation wrappers.\nAdd framework translations.\nUse Horde_Translation to provide translations for framework packages.\nTicket #9161: Horde#applicationUrl() -> Horde#url()\nConvert Icalendar to H4.\nMove setCredential() and getCredential() to horde/Core\nMove Horde_Auth::getAuth() to Horde_Registry::.\nSome Horde_Log conversion fixes/omissions\nMove from main() to init() in the AllTests.php files.\nHappy New Year!\nMake singleton/factory classname agnostic\nOne test suite to rule them all.\nFixed package.xml.\nRemove CVS/Horde 3 artifacts\nAllow to load test suite dependencies from test suites in other packages. In addition fix the test suites so that they can be loaded again. The tests themselves still need some cleanup.\nSwitch to Horde_Provider and start restructuring the driver part.\nFix the routing for the required actions.\nStarted converting the Kolab Free/Busy application into a Horde MVC based webapp. Also began to remove the use of singletons in order to facilitate unit testing the system. Horde_Kolab_FreeBusy now serves as Registry/ServiceLocator to the various services required.\nStart fixing the unit tests.\nCS\nAdapted to the newer Kolab_Storage package.\nCS\nImported Kolab_FreeBusy from CVS."
+1.0.0alpha1:
+  api: 1.0.0
+  state:
+    release: beta
+    api: beta
+  date: 2017-10-20
+  license:
+    identifier: LGPL-2.1
+    uri: http://www.horde.org/licenses/lgpl21
+  notes: "[jan] Mark PHP 7 as supported.\n[jan] Fix issues with certain locales like Turkish.\n[jan] Update Basque translation (Ibon Igartua <ibon.igartua@ehu.es>).\n[jan] Fix tests to work with PHPUnit 3.6.\n[jan] Update Latvian translation.\n"
+0.1.5:
+  api: 0.1.0
+  state:
+    release: alpha
+    api: alpha
+  date: 2010-10-22
+  license:
+    identifier: LGPL-2.1
+    uri: http://www.horde.org/licenses/lgpl21
+  notes: "Adapted the package to the changes in Kolab_Server.\nkolab/issue3537 (Allowing xfb access to groups does not work)\nImproved handling of dba access.\nExtended support for more complex scenario testing.\n"
+0.1.4:
+  api: 0.1.0
+  state:
+    release: alpha
+    api: alpha
+  date: false
+  license:
+    identifier: LGPL-2.1
+    uri: http://www.horde.org/licenses/lgpl21
+  notes: "kolab/issue3450 (freebusy/user@example.com.ifb returns extended free/busy information)\nkolab/issue3527 (no immediately printing of folders during freebusy cache regeneration)\n"
+0.1.3:
+  api: 0.1.0
+  state:
+    release: alpha
+    api: alpha
+  date: 2009-03-06
+  license:
+    identifier: LGPL-2.1
+    uri: http://www.horde.org/licenses/lgpl21
+  notes: "SERVER_NAME undefined in freebusy/regenerate.php (kolab/issue3446, https://www.intevation.de/roundup/kolab/issue3446)\nfreebusy cache regeneration on the command line looks confusing (kolab/issue3415, https://www.intevation.de/roundup/kolab/issue3415)\nkolabFreeBusyPast is not used (kolab/issue3438, https://www.intevation.de/roundup/kolab/issue3438)\nFixed manager access in the regeneration script kolab/issue3313 (free/busy regeneration as manager broken in 2.2.1-beta1)\n"
+0.1.2:
+  api: 0.1.0
+  state:
+    release: alpha
+    api: alpha
+  date: 2008-12-12
+  license:
+    identifier: LGPL-2.1
+    uri: http://www.horde.org/licenses/lgpl21
+  notes: "Fixed copyright information.\n"
+0.1.1:
+  api: 0.1.0
+  state:
+    release: alpha
+    api: alpha
+  date: 2008-12-05
+  license:
+    identifier: LGPL-2.1
+    uri: http://www.horde.org/licenses/lgpl21
+  notes: "Fixed handling of extended free/busy information.\nFixed storing acl values when the folder is triggered by a foreign user kolab/issue3208 (Free/Busy list is always empty)\nFixed identification of the corresponding free/busy server.\nImplemented extended free/busy access concept.\nkolab/issue3256 (resmgr responses should reflect server revision in PRODID)\n"
+0.1.0:
+  api: 0.1.0
+  state:
+    release: alpha
+    api: alpha
+  date: 2008-10-29
+  license:
+    identifier: LGPL-2.1
+    uri: http://www.horde.org/licenses/lgpl21
+  notes: "Initial release.\n"
